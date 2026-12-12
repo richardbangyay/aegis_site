@@ -244,17 +244,17 @@ function header(path) {
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="/" aria-label="Ascend Aegis home"><img src="/assets/brand/aegis-lockup.svg" alt="AEGIS" width="176" height="50"></a>
+    <a class="brand" href="/" aria-label="Ascend Aegis home"><img src="/assets/brand/aegis-lockup-white.svg" alt="AEGIS" width="176" height="50"></a>
     <nav class="nav" aria-label="Main">
       <ul class="nav-list">${desktop}</ul>
     </nav>
     <div class="header-actions">
-      <a class="btn btn-ghost btn-sm" href="/contact/">Talk to us</a>
-      <a class="btn btn-primary btn-sm" href="/demo/">Try the demo</a>
+      <a class="btn btn-ghost-light btn-sm" href="/contact/">Talk to us</a>
+      <a class="btn btn-light btn-sm" href="/demo/">Try the demo</a>
     </div>
     <details class="mobile-nav">
       <summary aria-label="Open menu"><span></span><span></span><span></span></summary>
-      <nav aria-label="Mobile"><ul>${mobile}<li><a class="btn btn-primary" href="/demo/">Try the demo</a></li><li><a href="/contact/">Talk to us</a></li></ul></nav>
+      <nav aria-label="Mobile"><ul>${mobile}<li><a class="btn btn-light" href="/demo/">Try the demo</a></li><li><a href="/contact/">Talk to us</a></li></ul></nav>
     </details>
   </div>
 </header>`;
@@ -308,7 +308,7 @@ export function render(page) {
 <meta name="description" content="${esc(page.description)}">
 <link rel="canonical" href="${url}">
 <meta name="robots" content="${page.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'}">
-<meta name="theme-color" content="#0a2254">
+<meta name="theme-color" content="#0a152a">
 <meta property="og:type" content="${page.ogType || 'website'}">
 <meta property="og:site_name" content="Ascend Aegis">
 <meta property="og:title" content="${esc(page.title)}">
