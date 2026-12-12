@@ -12,14 +12,15 @@ export const abs = (p) => (p.startsWith('http') ? p : SITE_URL + p);
 export function hero({ eyebrow, title, lead, actions = [], aside = '' }) {
   return `
 <section class="hero">
-  <div class="wrap hero-grid${aside ? ' has-aside' : ''}">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap hero-inner${aside ? ' has-aside' : ''}">
     <div>
       ${eyebrow ? `<p class="eyebrow">${eyebrow}</p>` : ''}
       <h1>${title}</h1>
       ${lead ? `<p class="lead">${lead}</p>` : ''}
-      ${actions.length ? `<div class="actions">${actions.map(button).join('')}</div>` : ''}
+      ${actions.length ? `<div class="actions">${actions.map(([l, h, k = 'primary']) => button([l, h, k === 'primary' ? 'light' : 'accent'])).join('')}</div>` : ''}
     </div>
-    ${aside ? `<div class="hero-aside">${aside}</div>` : ''}
+    ${aside ? `<div class="glass">${aside}</div>` : ''}
   </div>
 </section>`;
 }
@@ -254,17 +255,17 @@ function header(path) {
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="/" aria-label="Ascend Aegis home"><img src="/assets/brand/aegis-lockup-white.svg" alt="AEGIS" width="176" height="50"></a>
+    <a class="brand" href="/" aria-label="Ascend Aegis home"><img src="/assets/brand/aegis-lockup.svg" alt="AEGIS" width="113" height="28"></a>
     <nav class="nav" aria-label="Main">
       <ul class="nav-list">${desktop}</ul>
     </nav>
     <div class="header-actions">
-      <a class="btn btn-ghost-light btn-sm" href="/contact/">Talk to us</a>
-      <a class="btn btn-light btn-sm" href="/demo/">Try the demo</a>
+      <a class="btn btn-ghost btn-sm" href="/contact/">Talk to us</a>
+      <a class="btn btn-primary btn-sm" href="/demo/">Try the demo</a>
     </div>
     <details class="mobile-nav">
       <summary aria-label="Open menu"><span></span><span></span><span></span></summary>
-      <nav aria-label="Mobile"><ul>${mobile}<li><a class="btn btn-light" href="/demo/">Try the demo</a></li><li><a href="/contact/">Talk to us</a></li></ul></nav>
+      <nav aria-label="Mobile"><ul>${mobile}<li><a class="btn btn-primary" href="/demo/">Try the demo</a></li><li><a href="/contact/">Talk to us</a></li></ul></nav>
     </details>
   </div>
 </header>`;
@@ -282,7 +283,7 @@ function footer() {
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div class="footer-brand">
-      <img src="/assets/brand/aegis-lockup-white.svg" alt="AEGIS" width="176" height="50" loading="lazy">
+      <img src="/assets/brand/aegis-lockup-white.svg" alt="AEGIS" width="129" height="32" loading="lazy">
       <p>${ORG.tagline}. Aegis builds agentic AI for high-stakes work, starting with sleep medicine and security operations.</p>
       <address>
         <strong>${ORG.name}</strong><br>
@@ -318,7 +319,7 @@ export function render(page) {
 <meta name="description" content="${esc(page.description)}">
 <link rel="canonical" href="${url}">
 <meta name="robots" content="${page.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'}">
-<meta name="theme-color" content="#0a152a">
+<meta name="theme-color" content="#0f1830">
 <meta property="og:type" content="${page.ogType || 'website'}">
 <meta property="og:site_name" content="Ascend Aegis">
 <meta property="og:title" content="${esc(page.title)}">
