@@ -260,12 +260,11 @@ function header(path) {
       <ul class="nav-list">${desktop}</ul>
     </nav>
     <div class="header-actions">
-      <a class="btn btn-ghost btn-sm" href="/contact/">Talk to us</a>
-      <a class="btn btn-primary btn-sm" href="/demo/">Try the demo</a>
+      <a class="btn btn-primary btn-sm" href="/contact/">Talk to us</a>
     </div>
     <details class="mobile-nav">
       <summary aria-label="Open menu"><span></span><span></span><span></span></summary>
-      <nav aria-label="Mobile"><ul>${mobile}<li><a class="btn btn-primary" href="/demo/">Try the demo</a></li><li><a href="/contact/">Talk to us</a></li></ul></nav>
+      <nav aria-label="Mobile"><ul>${mobile}<li><a class="btn btn-primary" href="/contact/">Talk to us</a></li></ul></nav>
     </details>
   </div>
 </header>`;
