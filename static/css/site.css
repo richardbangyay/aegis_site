@@ -1,5 +1,5 @@
 /* Ascend Aegis site styles.
-   Design system shared with the Aegis Sleep Tool demo (sleep.aaegis-ai.com):
+   Design system shared with the Aegis Sleep Scoring Tool demo (sleep.aaegis-ai.com):
    same palette, Geist + Geist Mono, light glass nav, dark navy hero with grid, 12px cards. */
 @font-face { font-family: 'Geist'; src: url('/assets/fonts/geist-latin-wght.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: 'Geist Mono'; src: url('/assets/fonts/geist-mono-regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
@@ -250,6 +250,8 @@ main > .wrap:has(> .notice-warn) { position: relative; z-index: 2; margin-top: -
 
 @media (max-width: 960px) {
   .hero-inner.has-aside, .split-2 { grid-template-columns: 1fr; gap: 32px; }
+  .hero-inner.has-aside > * { min-width: 0; }
+  .pill { white-space: normal; line-height: 1.4; }
   .cols-3, .cols-4 { grid-template-columns: repeat(2, 1fr); }
   .loop { grid-template-columns: repeat(2, 1fr); }
   .footer-grid { grid-template-columns: 1fr 1fr; }

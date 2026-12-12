@@ -2,29 +2,29 @@ import { hero, section, cards, steps, statusTable, faqSection, intendedUse, demo
 import { SITE_URL, ORG, DEMO_URL } from '../site.mjs';
 
 export const companyFaqs = [
-  ['What does Ascend Aegis do?', 'Ascend Aegis Corporation, based in Toronto, is an agentic AI company. Its agents do the long first pass on high-stakes work and a person makes the decision. Its first product, the Aegis Sleep Tool, scores overnight sleep studies and is in validation with Canadian sleep clinics. Its second product, Aegis SOC, is an agentic security operations centre and is running in the Aegis lab.'],
+  ['What does Ascend Aegis do?', 'Ascend Aegis Corporation, based in Toronto, is an agentic AI company. Its agents do the long first pass on high-stakes work and a person makes the decision. Its first product, the Aegis Sleep Scoring Tool, scores overnight sleep studies and is in validation with Canadian sleep clinics. Its second product, AegisIQ Agentic SOC, is a security operations centre run by AI agents and is running in the Aegis lab.'],
   ['What is the difference between generative and agentic AI?', 'Generative AI writes and summarises, for example a draft sleep report or an incident summary. Agentic AI carries a task through several steps, for example checking a recording for quality problems and scoring it, or gathering context on a security alert and proposing a response. In Aegis products a qualified person reviews and approves every result.'],
-  ['What is Aegis SOC?', 'Aegis SOC is an agentic security operations centre (SOC). Agents triage alerts, investigate cases, run threat hunts, and draft detections, response plans and reports. Any response action waits for an analyst to approve it, and every agent step is written to an audit log. It is running in our lab and security teams can request early access.'],
+  ['What is AegisIQ Agentic SOC?', 'AegisIQ Agentic SOC is a security operations centre run by AI agents (SOC). Agents triage alerts, investigate cases, run threat hunts, and draft detections, response plans and reports. Any response action waits for an analyst to approve it, and every agent step is written to an audit log. It is running in our lab and security teams can request early access.'],
   ['Which medical fields does Aegis work in?', 'Sleep medicine is the first field and the only one with a product in validation. The team also has experience in cardiac image analysis and clinical image analysis, which apply to cardiology and radiology, and in the data quality and record-keeping that cell therapy manufacturing depends on. Each new field needs its own clinical partners, data and regulatory work.'],
   ['What are edge computing and mesh networking, and why does Aegis use them?', 'Edge computing means analysis runs close to where the data is created, such as inside a clinic. Mesh networking means sites and devices can connect to each other, not only to one central server. Together they are designed to let Aegis keep working when an internet connection is slow, interrupted or unavailable.'],
-  ['Is the Aegis Sleep Tool approved for clinical use?', 'Not yet. The Sleep Tool is limited to validation, pilot evaluation and investigational research. Aegis is working through a Health Canada Medical Device Establishment Licence (MDEL) and FDA requirements.'],
-  ['Can I try the Aegis Sleep Tool?', `Yes, with public or de-identified data. The demo at <a href="${DEMO_URL}">sleep.aaegis-ai.com</a> scores EDF studies under the AASM Manual v3. Request an access code on the demo site. See <a href="/demo/">About the demo</a>.`],
+  ['Is the Aegis Sleep Scoring Tool approved for clinical use?', 'Not yet. The Sleep Scoring Tool is limited to validation, pilot evaluation and investigational research. Aegis is working through a Health Canada Medical Device Establishment Licence (MDEL) and FDA requirements.'],
+  ['Can I try the Aegis Sleep Scoring Tool?', `Yes, with public or de-identified data. The demo at <a href="${DEMO_URL}">sleep.aaegis-ai.com</a> scores EDF studies under the AASM Manual v3. Request an access code on the demo site. See <a href="/demo/">About the demo</a>.`],
   ['Where is Ascend Aegis located?', `${ORG.address.street}, ${ORG.address.city}, ${ORG.address.region}, Canada ${ORG.address.postalCode}.`],
   ['How do I contact Aegis?', `For general enquiries, email <a href="mailto:${ORG.email}">${ORG.email}</a>. For technical questions about either product, security or validation, email <a href="mailto:${ORG.technicalEmail}">${ORG.technicalEmail}</a>.`],
 ];
 
 const socFaqs = [
   ['What is an agentic SOC?', 'A security operations centre (SOC) where AI agents carry out the repetitive steps of security work: triaging alerts, gathering evidence, investigating cases and drafting responses. Analysts direct the work and make the decisions.'],
-  ['Does Aegis SOC take actions on its own?', 'No. Agents can investigate and propose actions, but a response action only runs after an analyst approves it. Every step is recorded in the audit log.'],
-  ['Is Aegis SOC available?', 'Aegis SOC is running in our lab environment. A small number of security teams can request early access.'],
-  ['How does it relate to the Aegis Sleep Tool?', 'Both products use the same Aegis agent loop: watch, investigate, draft, approve, record. The Sleep Tool watches a night of sleep. Aegis SOC watches a network.'],
+  ['Does AegisIQ Agentic SOC take actions on its own?', 'No. Agents can investigate and propose actions, but a response action only runs after an analyst approves it. Every step is recorded in the audit log.'],
+  ['Is AegisIQ Agentic SOC available?', 'AegisIQ Agentic SOC is running in our lab environment. A small number of security teams can request early access.'],
+  ['How does it relate to the Aegis Sleep Scoring Tool?', 'Both products use the same Aegis agent loop: watch, investigate, draft, approve, record. The Sleep Scoring Tool watches a night of sleep. AegisIQ Agentic SOC watches a network.'],
 ];
 
 const securityFaqs = [
   ['Where is Aegis data hosted?', 'In a secured, SOC-certified hosting environment, with encryption and audit logging.'],
   ['Is Aegis SOC 2 or ISO 27001 certified?', 'Aegis runs in a SOC-certified environment and is working toward its own SOC 2 and ISO 27001 certification. Both are shown as planned in the roadmap on this page.'],
   ['What privacy laws does Aegis design for?', "Canada's PIPEDA, Ontario's PHIPA and the US HIPAA."],
-  ['Is the Sleep Tool a licensed medical device?', 'Not yet. Aegis is preparing for a Health Canada Medical Device Establishment Licence (MDEL) and an FDA 510(k) pre-submission. Until then the Sleep Tool is limited to validation, pilot evaluation and investigational research.'],
+  ['Is the Sleep Scoring Tool a licensed medical device?', 'Not yet. Aegis is preparing for a Health Canada Medical Device Establishment Licence (MDEL) and an FDA 510(k) pre-submission. Until then the Sleep Scoring Tool is limited to validation, pilot evaluation and investigational research.'],
 ];
 
 const loopSteps = [
@@ -38,11 +38,11 @@ const loopSteps = [
 export default [
   {
     path: '/soc/',
-    title: 'Aegis SOC | Agentic security operations centre',
-    crumb: 'Aegis SOC',
+    title: 'AegisIQ Agentic SOC | Agentic security operations centre',
+    crumb: 'AegisIQ Agentic SOC',
     breadcrumbs: [['Products', '/sleep-tool/']],
     description:
-      'Aegis SOC is an agentic security operations centre. AI agents triage alerts, investigate cases, run threat hunts and draft detections and responses. An analyst approves every action.',
+      'AegisIQ Agentic SOC is a security operations centre run by AI agents. AI agents triage alerts, investigate cases, run threat hunts and draft detections and responses. An analyst approves every action.',
     updated: '2026-12-12',
     about: [`${SITE_URL}/soc/#product`],
     faqs: socFaqs,
@@ -50,7 +50,7 @@ export default [
       {
         '@type': 'SoftwareApplication',
         '@id': `${SITE_URL}/soc/#product`,
-        name: 'Aegis SOC',
+        name: 'AegisIQ Agentic SOC',
         applicationCategory: 'SecurityApplication',
         operatingSystem: 'Web',
         url: `${SITE_URL}/soc/`,
@@ -62,11 +62,11 @@ export default [
     ],
     body: () => `
 ${hero({
-  eyebrow: 'Product 02 · Aegis SOC',
+  eyebrow: 'Product 02 · AegisIQ Agentic SOC',
   title: 'An agentic SOC that never stops watching.',
-  lead: 'Aegis SOC agents triage alerts, investigate cases, hunt for threats and draft the response, around the clock. Your analysts approve every action, and every step is on the record.',
+  lead: 'AegisIQ Agentic SOC agents triage alerts, investigate cases, hunt for threats and draft the response, around the clock. Your analysts approve every action, and every step is on the record.',
   actions: [
-    ['Request early access', `mailto:${ORG.email}?subject=Aegis%20SOC%20early%20access`],
+    ['Request early access', `mailto:${ORG.email}?subject=AegisIQ%20Agentic%20SOC%20early%20access`],
     ['How it works', '#how-it-works', 'ghost'],
   ],
   aside: `<p class="pill pill-soc">Running in the Aegis lab · early access open</p>
@@ -76,7 +76,7 @@ ${section({
   id: 'how-it-works',
   eyebrow: 'What the agents do',
   title: 'The repetitive work of a SOC, done by agents',
-  intro: 'Security teams get more alerts than they can read. Aegis SOC gives each part of the work to an agent, so analysts spend their time on decisions instead of first-pass triage.',
+  intro: 'Security teams get more alerts than they can read. AegisIQ Agentic SOC gives each part of the work to an agent, so analysts spend their time on decisions instead of first-pass triage.',
   body: cards([
     { title: 'Alert triage', text: 'Agents spot-check incoming alerts, add context and separate the noise from the alerts that need a case.' },
     { title: 'Case investigation', text: 'For each case, an agent gathers evidence, follows leads step by step and writes up what it found, with notes analysts can add to.' },
@@ -90,18 +90,18 @@ ${section({
   tone: 'muted',
   eyebrow: 'Human in command',
   title: 'Agents propose. Analysts decide.',
-  intro: 'An agent that can act on a network has to be held to account. Aegis SOC is built around three guardrails.',
+  intro: 'An agent that can act on a network has to be held to account. AegisIQ Agentic SOC is built around three guardrails.',
   body: cards([
     { title: 'Approval before action', text: 'No response action runs until an analyst approves it. Analysts can approve, reject or escalate.' },
     { title: 'Everything on the record', text: 'Every agent step, note, approval and decision is written to an audit log you can review.' },
     { title: 'Reasoning you can check', text: 'Agents show the evidence and steps behind each finding, so analysts can check the work instead of trusting it.' },
   ]),
 })}
-${faqSection(socFaqs, 'About Aegis SOC')}
+${faqSection(socFaqs, 'About AegisIQ Agentic SOC')}
 ${cta({
-  title: 'Request early access to Aegis SOC',
-  text: 'We are opening Aegis SOC to a small number of security teams who want to try it on real alert volume and help shape it.',
-  actions: [['Request early access', `mailto:${ORG.email}?subject=Aegis%20SOC%20early%20access`, 'primary']],
+  title: 'Request early access to AegisIQ Agentic SOC',
+  text: 'We are opening AegisIQ Agentic SOC to a small number of security teams who want to try it on real alert volume and help shape it.',
+  actions: [['Request early access', `mailto:${ORG.email}?subject=AegisIQ%20Agentic%20SOC%20early%20access`, 'primary']],
 })}`,
   },
 
@@ -125,7 +125,7 @@ ${section({
     loopSteps.map((s) => ({
       title: s.title,
       text: s.text,
-      extra: `<dl class="split"><div class="tag-sleep"><dt>Sleep Tool</dt><dd>${s.sleep}</dd></div><div class="tag-soc"><dt>Aegis SOC</dt><dd>${s.soc}</dd></div></dl>`,
+      extra: `<dl class="split"><div class="tag-sleep"><dt>Sleep Scoring Tool</dt><dd>${s.sleep}</dd></div><div class="tag-soc"><dt>AegisIQ Agentic SOC</dt><dd>${s.soc}</dd></div></dl>`,
     }))
   ),
 })}
@@ -147,7 +147,7 @@ ${section({
   title: 'Built for the edges',
   body: prose(`<p>AI agents struggle at the edges: noisy signals, experts who disagree, systems that lose connection, and regulators and auditors who need a full record. Aegis is designed around each of these:</p>
   <ul>
-    <li><strong>Noisy signals:</strong> signal quality checks run before the model sees the data. See <a href="/our-solution/">how the Sleep Tool works</a>.</li>
+    <li><strong>Noisy signals:</strong> signal quality checks run before the model sees the data. See <a href="/our-solution/">how the Sleep Scoring Tool works</a>.</li>
     <li><strong>Experts who disagree:</strong> accuracy is measured against agreement between experts. See <a href="/clinical-validation/">clinical validation</a>.</li>
     <li><strong>Lost connections:</strong> edge computing and mesh networking. See <a href="/architecture/">architecture</a>.</li>
     <li><strong>A full record:</strong> every agent and human step goes to an audit trail. See <a href="/security-compliance/">security &amp; compliance</a>.</li>
@@ -208,7 +208,7 @@ ${section({
   title: 'What it means for each product',
   body: cards(
     [
-      { title: 'Aegis Sleep Tool', href: '/our-solution/', text: 'Analysis can run close to the clinic, and sites can connect to each other as well as to the central cloud. The goal is that scoring continues when an internet connection is slow or lost.', cta: 'How the Sleep Tool works' },
+      { title: 'Aegis Sleep Scoring Tool', href: '/our-solution/', text: 'Analysis can run close to the clinic, and sites can connect to each other as well as to the central cloud. The goal is that scoring continues when an internet connection is slow or lost.', cta: 'How the Sleep Scoring Tool works' },
       { title: 'Security & compliance', href: '/security-compliance/', text: 'The edge and mesh architecture is designed so that processing can continue when a connection to the central cloud is slow or lost, with audit trails at each stage.', cta: 'Security details' },
     ],
     2
@@ -320,7 +320,7 @@ ${hero({
   aside: `<dl class="facts">
     <div><dt>Legal name</dt><dd>${ORG.name}</dd></div>
     <div><dt>Headquarters</dt><dd>${ORG.address.street}, ${ORG.address.city}, ${ORG.address.region}</dd></div>
-    <div><dt>Products</dt><dd><a href="/sleep-tool/">Aegis Sleep Tool</a>, <a href="/soc/">Aegis SOC</a></dd></div>
+    <div><dt>Products</dt><dd><a href="/sleep-tool/">Aegis Sleep Scoring Tool</a>, <a href="/soc/">AegisIQ Agentic SOC</a></dd></div>
     <div><dt>Clinical partner</dt><dd><a href="${ORG.partner.url}" rel="noopener">${ORG.partner.name}</a></dd></div>
   </dl>`,
 })}
@@ -362,7 +362,7 @@ ${contactCta()}`,
     crumb: 'Investors',
     breadcrumbs: [['Company', '/about/']],
     description:
-      'Information for investors in Ascend Aegis, the Toronto agentic AI company behind the Aegis Sleep Tool and Aegis SOC. Request materials and validation data.',
+      'Information for investors in Ascend Aegis, the Toronto agentic AI company behind the Aegis Sleep Scoring Tool and AegisIQ Agentic SOC. Request materials and validation data.',
     updated: '2026-12-12',
     body: () => `
 ${hero({
@@ -375,10 +375,10 @@ ${section({
   eyebrow: 'At a glance',
   title: 'Where Aegis stands',
   body: statusTable([
-    ['Aegis Sleep Tool', 'Clinical validation with Canadian sleep centres; 4,000 patient files ingested for training.', 'In validation'],
-    ['Sleep Tool demo', `Public demo at <a href="${DEMO_URL}">sleep.aaegis-ai.com</a> with clinical partner ${ORG.partner.name}.`, 'Live'],
+    ['Aegis Sleep Scoring Tool', 'Clinical validation with Canadian sleep centres; 4,000 patient files ingested for training.', 'In validation'],
+    ['Sleep Scoring Tool demo', `Public demo at <a href="${DEMO_URL}">sleep.aaegis-ai.com</a> with clinical partner ${ORG.partner.name}.`, 'Live'],
     ['Regulatory', 'Health Canada MDEL in progress; FDA 510(k) pre-submission scheduled.', 'In progress'],
-    ['Aegis SOC', 'Agentic security operations centre running in the Aegis lab.', 'Early access'],
+    ['AegisIQ Agentic SOC', 'Agentic security operations centre running in the Aegis lab.', 'Early access'],
   ]),
 })}
 ${section({
@@ -403,14 +403,14 @@ ${contactCta('Investor enquiry')}`,
 ${hero({
   eyebrow: 'Contact',
   title: 'Talk to Aegis',
-  lead: 'Sleep clinics, security teams interested in early access to Aegis SOC, investors and collaborators can write to us directly.',
+  lead: 'Sleep clinics, security teams interested in early access to AegisIQ Agentic SOC, investors and collaborators can write to us directly.',
 })}
 ${section({
   body: cards([
     { title: 'General enquiries', text: `<a href="mailto:${ORG.email}?subject=Enquiry%20about%20Aegis">${ORG.email}</a><br>Partnerships, investors, press and everything else.` },
     { title: 'Technical, security and validation', text: `<a href="mailto:${ORG.technicalEmail}">${ORG.technicalEmail}</a><br>Integration, data formats, security documentation and validation material.` },
     { title: 'Sleep clinic demos', text: `<a href="mailto:${ORG.email}?subject=Demo%20request%20from%20a%20sleep%20clinic">Request a clinic demo</a><br>Or try the <a href="/demo/">online demo</a> with de-identified data.` },
-    { title: 'Aegis SOC early access', text: `<a href="mailto:${ORG.email}?subject=Aegis%20SOC%20early%20access">Request early access</a><br>For security teams with real alert volume.` },
+    { title: 'AegisIQ Agentic SOC early access', text: `<a href="mailto:${ORG.email}?subject=AegisIQ%20Agentic%20SOC%20early%20access">Request early access</a><br>For security teams with real alert volume.` },
     { title: 'Office', text: `<address>${ORG.name}<br>${ORG.address.street}<br>${ORG.address.city}, ${ORG.address.region}, Canada ${ORG.address.postalCode}</address>` },
   ]),
 })}
@@ -423,7 +423,7 @@ ${demoCta()}`,
     crumb: 'FAQ',
     breadcrumbs: [['Resources', '/resources/']],
     description:
-      'Answers to common questions about Ascend Aegis, the Aegis Sleep Tool, Aegis SOC, agentic AI, edge computing, regulatory status and how to contact the team.',
+      'Answers to common questions about Ascend Aegis, the Aegis Sleep Scoring Tool, AegisIQ Agentic SOC, agentic AI, edge computing, regulatory status and how to contact the team.',
     updated: '2026-12-12',
     faqs: companyFaqs,
     body: () => `
@@ -434,10 +434,10 @@ ${section({
   title: 'More questions by topic',
   body: cards(
     [
-      { title: 'Sleep Tool', href: '/sleep-tool/#faq', cta: 'Sleep Tool questions' },
+      { title: 'Sleep Scoring Tool', href: '/sleep-tool/#faq', cta: 'Sleep Scoring Tool questions' },
       { title: 'Demo', href: '/demo/#faq', cta: 'Demo questions' },
       { title: 'Validation', href: '/clinical-validation/#faq', cta: 'Validation questions' },
-      { title: 'Aegis SOC', href: '/soc/#faq', cta: 'SOC questions' },
+      { title: 'AegisIQ Agentic SOC', href: '/soc/#faq', cta: 'SOC questions' },
     ],
     4
   ),

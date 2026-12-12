@@ -4,7 +4,7 @@ import { SITE_URL, DEMO_URL, ORG } from '../site.mjs';
 const sleepProduct = {
   '@type': 'SoftwareApplication',
   '@id': `${SITE_URL}/sleep-tool/#product`,
-  name: 'Aegis Sleep Tool',
+  name: 'Aegis Sleep Scoring Tool',
   applicationCategory: 'HealthApplication',
   applicationSubCategory: 'Polysomnography scoring software',
   operatingSystem: 'Web',
@@ -27,36 +27,36 @@ const sleepProduct = {
 };
 
 const sleepFaqs = [
-  ['What is the Aegis Sleep Tool?', 'The Aegis Sleep Tool is software that scores overnight sleep studies (polysomnography) and prepares a draft report for a sleep physician to review and sign off.'],
+  ['What is the Aegis Sleep Scoring Tool?', 'The Aegis Sleep Scoring Tool is software that scores overnight sleep studies (polysomnography) and prepares a draft report for a sleep physician to review and sign off.'],
   ['What is sleep study scoring?', 'A sleep study records brain activity, eye movement, muscle tone, heart rhythm and breathing through the night. Scoring divides the recording into 30-second segments and labels each one as wake, light sleep, deep sleep or REM sleep, following American Academy of Sleep Medicine (AASM) rules. Done by hand, it can take a technologist hours per study.'],
-  ['Does the Sleep Tool replace sleep technologists or physicians?', 'No. It prepares a draft. Clinical staff review the result and a physician signs off.'],
-  ['Is the Sleep Tool approved for clinical use?', 'Not yet. It is limited to validation, pilot evaluation and investigational research while Health Canada MDEL and FDA requirements are completed.'],
-  ['Can I try the Sleep Tool?', `Yes. A public demo at <a href="${DEMO_URL}">sleep.aaegis-ai.com</a> scores public or de-identified EDF studies. You need an access code, which you can request with a work email and organization.`],
+  ['Does the Sleep Scoring Tool replace sleep technologists or physicians?', 'No. It prepares a draft. Clinical staff review the result and a physician signs off.'],
+  ['Is the Sleep Scoring Tool approved for clinical use?', 'Not yet. It is limited to validation, pilot evaluation and investigational research while Health Canada MDEL and FDA requirements are completed.'],
+  ['Can I try the Sleep Scoring Tool?', `Yes. A public demo at <a href="${DEMO_URL}">sleep.aaegis-ai.com</a> scores public or de-identified EDF studies. You need an access code, which you can request with a work email and organization.`],
 ];
 
 const solutionFaqs = [
-  ['What data does the Aegis Sleep Tool need?', 'A complete overnight polysomnography recording from the clinic\'s sleep equipment. The scoring standard relies most on brain activity (EEG), and the tool is designed to use eye (EOG), muscle (EMG) and heart (ECG) signals as validation progresses.'],
-  ['What does the Sleep Tool output?', 'A draft report with the sleep stage for each 30-second segment, a chart of the night, and summary measures, for clinician review and physician sign-off.'],
-  ['Can the Sleep Tool connect to our existing systems?', 'It is designed to fit existing clinic workflows and to exchange results using healthcare standards such as HL7 and FHIR. Integration details are agreed with each clinic.'],
+  ['What data does the Aegis Sleep Scoring Tool need?', 'A complete overnight polysomnography recording from the clinic\'s sleep equipment. The scoring standard relies most on brain activity (EEG), and the tool is designed to use eye (EOG), muscle (EMG) and heart (ECG) signals as validation progresses.'],
+  ['What does the Sleep Scoring Tool output?', 'A draft report with the sleep stage for each 30-second segment, a chart of the night, and summary measures, for clinician review and physician sign-off.'],
+  ['Can the Sleep Scoring Tool connect to our existing systems?', 'It is designed to fit existing clinic workflows and to exchange results using healthcare standards such as HL7 and FHIR. Integration details are agreed with each clinic.'],
   ['Who do I contact with technical questions?', `Email <a href="mailto:${ORG.technicalEmail}">${ORG.technicalEmail}</a>.`],
 ];
 
 const validationFaqs = [
-  ['How is the Aegis Sleep Tool validated?', 'By comparing its scoring with studies scored by experts, using measures such as epoch-by-epoch agreement, correlation of the apnea-hypopnea index (AHI), and time to a draft report. Validation sessions with clinical partners are held weekly and led by Aegis\'s Chief Medical Officer.'],
+  ['How is the Aegis Sleep Scoring Tool validated?', 'By comparing its scoring with studies scored by experts, using measures such as epoch-by-epoch agreement, correlation of the apnea-hypopnea index (AHI), and time to a draft report. Validation sessions with clinical partners are held weekly and led by Aegis\'s Chief Medical Officer.'],
   ['Why compare against experts rather than a single correct answer?', 'Two expert scorers do not always agree on every 30-second segment. Agreement between experts is therefore the realistic benchmark for an automated tool.'],
   ['Does Aegis publish accuracy figures?', 'Results are shared with clinics, partners and investors on request, with the study design that produced them. Aegis does not publish headline figures on this site until the validation study is complete.'],
   ['How do I request validation data?', `Email <a href="mailto:${ORG.technicalEmail}?subject=Request%20for%20validation%20data">${ORG.technicalEmail}</a>.`],
 ];
 
 const clinicFaqs = [
-  ['What does a sleep clinic need to try the Aegis Sleep Tool?', 'A conversation about how studies are recorded and scored today. The Aegis team then shows how the tool handles a study and how results reach your reviewers. Use is currently limited to pilot evaluation.'],
+  ['What does a sleep clinic need to try the Aegis Sleep Scoring Tool?', 'A conversation about how studies are recorded and scored today. The Aegis team then shows how the tool handles a study and how results reach your reviewers. Use is currently limited to pilot evaluation.'],
   ['Will it change how my staff work?', 'The aim is minimal disruption. Staff keep their role in review. The tool prepares the first draft, and your clinicians correct it and sign off.'],
   ['Is patient data secure?', 'Data is handled in a secured, SOC-certified environment with encryption and audit logging. See <a href="/security-compliance/">Security &amp; Compliance</a>.'],
-  ['Can we use it for routine diagnosis today?', 'Not yet. The Sleep Tool is limited to validation, pilot evaluation and investigational research while MDEL and FDA requirements are completed.'],
+  ['Can we use it for routine diagnosis today?', 'Not yet. The Sleep Scoring Tool is limited to validation, pilot evaluation and investigational research while MDEL and FDA requirements are completed.'],
 ];
 
 const demoFaqs = [
-  ['What is the Aegis Sleep Tool demo?', `A web demo at <a href="${DEMO_URL}">sleep.aaegis-ai.com</a> where you upload an overnight PSG as EDF or EDF+ and the Aegis agent scores sleep stages, apneas, hypopneas, desaturations, arousals and leg movements under the AASM Manual v3.`],
+  ['What is the Aegis Sleep Scoring Tool demo?', `A web demo at <a href="${DEMO_URL}">sleep.aaegis-ai.com</a> where you upload an overnight PSG as EDF or EDF+ and the Aegis agent scores sleep stages, apneas, hypopneas, desaturations, arousals and leg movements under the AASM Manual v3.`],
   ['How do I get an access code?', 'Request one on the demo site with your work email and organization. The Aegis team reviews each request.'],
   ['Can I upload patient data?', 'No. Use a public dataset or a fully de-identified study only. The demo is not a medical device and is not for diagnosis. As a safeguard, a patient name, birth date or recording date in an EDF header is blanked before scoring and never shown or stored.'],
   ['What happens to my files?', 'Files go to a private temporary folder and are deleted as soon as scoring ends, even if it fails. They are never copied, backed up or used for training. Results are held in memory for 15 minutes, then erased.'],
@@ -66,25 +66,25 @@ const demoFaqs = [
 ];
 
 const crumbsProducts = [['Products', '/sleep-tool/']];
-const productsSleep = [['Products', '/sleep-tool/'], ['Aegis Sleep Tool', '/sleep-tool/']];
+const productsSleep = [['Products', '/sleep-tool/'], ['Aegis Sleep Scoring Tool', '/sleep-tool/']];
 
 export default [
   {
     path: '/sleep-tool/',
-    title: 'Aegis Sleep Tool | Sleep study scoring for clinician review',
-    crumb: 'Aegis Sleep Tool',
+    title: 'Aegis Sleep Scoring Tool | Sleep study scoring for clinician review',
+    crumb: 'Aegis Sleep Scoring Tool',
     breadcrumbs: crumbsProducts,
     description:
-      'The Aegis Sleep Tool scores overnight sleep studies following AASM rules and prepares a draft report for physician review. In validation with Canadian sleep clinics.',
+      'The Aegis Sleep Scoring Tool scores overnight sleep studies following AASM rules and prepares a draft report for physician review. In validation with Canadian sleep clinics.',
     updated: '2026-12-12',
     about: [`${SITE_URL}/sleep-tool/#product`],
     faqs: sleepFaqs,
     schema: [sleepProduct],
     body: () => `
 ${hero({
-  eyebrow: 'Product 01 · Aegis Sleep Tool',
+  eyebrow: 'Product 01 · Aegis Sleep Scoring Tool',
   title: 'Sleep study scoring, prepared for clinician review.',
-  lead: 'The Aegis Sleep Tool reads an overnight sleep study, scores it following AASM rules and prepares a draft report. Clinical staff review it and a physician signs off.',
+  lead: 'The Aegis Sleep Scoring Tool reads an overnight sleep study, scores it following AASM rules and prepares a draft report. Clinical staff review it and a physician signs off.',
   actions: [
     ['Try the demo', '/demo/'],
     ['Request a clinic demo', '/for-clinics/', 'ghost'],
@@ -111,7 +111,7 @@ ${section({
 })}
 ${section({
   eyebrow: 'Where it stands',
-  title: 'Status of the Sleep Tool',
+  title: 'Status of the Sleep Scoring Tool',
   body:
     statusTable([
       ['Clinical validation', 'With Canadian sleep centres. Weekly sessions led by our Chief Medical Officer, a board-certified sleep physician.', 'In progress'],
@@ -123,29 +123,29 @@ ${section({
     intendedUse() +
     `<p class="links-inline"><a href="/clinical-validation/">Clinical validation →</a> <a href="/security-compliance/">Security &amp; compliance →</a></p>`,
 })}
-${faqSection(sleepFaqs, 'Sleep Tool questions')}
+${faqSection(sleepFaqs, 'Sleep Scoring Tool questions')}
 ${demoCta()}
 ${cta({
   title: 'Request a demo or ask a question',
-  text: 'Tell us about your clinic and how studies are scored today. We will show how the Sleep Tool handles a study.',
-  actions: [[`Email ${ORG.email}`, `mailto:${ORG.email}?subject=Sleep%20Tool%20demo%20request`, 'primary']],
+  text: 'Tell us about your clinic and how studies are scored today. We will show how the Sleep Scoring Tool handles a study.',
+  actions: [[`Email ${ORG.email}`, `mailto:${ORG.email}?subject=Sleep%20Scoring%20Tool%20demo%20request`, 'primary']],
 })}`,
   },
 
   {
     path: '/our-solution/',
-    title: 'How the Aegis Sleep Tool works | Five steps from recording to report',
-    crumb: 'How the Sleep Tool works',
+    title: 'How the Aegis Sleep Scoring Tool works | Five steps from recording to report',
+    crumb: 'How the Sleep Scoring Tool works',
     breadcrumbs: productsSleep,
     description:
-      'How the Aegis Sleep Tool turns an overnight sleep study into a draft report: secure intake, preparation, AI analysis, report and clinician sign-off.',
+      'How the Aegis Sleep Scoring Tool turns an overnight sleep study into a draft report: secure intake, preparation, AI analysis, report and clinician sign-off.',
     updated: '2026-12-12',
     about: [`${SITE_URL}/sleep-tool/#product`],
     faqs: solutionFaqs,
     body: () => `
 ${hero({
-  eyebrow: 'Sleep Tool · Our solution',
-  title: 'How the Aegis Sleep Tool works',
+  eyebrow: 'Sleep Scoring Tool · Our solution',
+  title: 'How the Aegis Sleep Scoring Tool works',
   lead: 'The tool turns a raw overnight recording into a draft report. Each stage is checked and logged, and a clinician makes the final call.',
   actions: [
     ['Try the demo', '/demo/'],
@@ -188,7 +188,7 @@ ${section({
   tone: 'muted',
   eyebrow: 'Deployment',
   title: 'Designed to keep working',
-  body: prose(`<p>The Sleep Tool runs on the Aegis <a href="/architecture/">edge and mesh architecture</a>. Analysis can run close to the clinic, and sites can connect to each other as well as to the central cloud. The goal is that scoring continues when an internet connection is slow or lost.</p>
+  body: prose(`<p>The Sleep Scoring Tool runs on the Aegis <a href="/architecture/">edge and mesh architecture</a>. Analysis can run close to the clinic, and sites can connect to each other as well as to the central cloud. The goal is that scoring continues when an internet connection is slow or lost.</p>
   <p>Data is stored and processed in a secured, SOC-certified environment. See <a href="/security-compliance/">Security &amp; Compliance</a>.</p>`) + `<div class="wrap">${intendedUse()}</div>`,
 })}
 ${faqSection(solutionFaqs, 'Technical questions')}
@@ -201,19 +201,19 @@ ${cta({
 
   {
     path: '/clinical-validation/',
-    title: 'Clinical validation | Aegis Sleep Tool',
+    title: 'Clinical validation | Aegis Sleep Scoring Tool',
     crumb: 'Clinical validation',
     breadcrumbs: productsSleep,
     description:
-      'How Ascend Aegis validates the Aegis Sleep Tool against expert sleep scoring, with weekly sessions led by a board-certified sleep physician.',
+      'How Ascend Aegis validates the Aegis Sleep Scoring Tool against expert sleep scoring, with weekly sessions led by a board-certified sleep physician.',
     updated: '2026-12-12',
     about: [`${SITE_URL}/sleep-tool/#product`],
     faqs: validationFaqs,
     body: () => `
 ${hero({
-  eyebrow: 'Sleep Tool · Clinical validation',
+  eyebrow: 'Sleep Scoring Tool · Clinical validation',
   title: 'Clinical validation',
-  lead: 'Automated scoring should not cost a clinic diagnostic confidence. Aegis tests the Sleep Tool against expert scoring, with sleep physicians in the loop.',
+  lead: 'Automated scoring should not cost a clinic diagnostic confidence. Aegis tests the Sleep Scoring Tool against expert scoring, with sleep physicians in the loop.',
   actions: [[`Request validation data`, `mailto:${ORG.technicalEmail}?subject=Request%20for%20validation%20data`]],
 })}
 ${section({
@@ -255,17 +255,17 @@ ${cta({
 
   {
     path: '/for-clinics/',
-    title: 'For sleep clinics | Aegis Sleep Tool',
+    title: 'For sleep clinics | Aegis Sleep Scoring Tool',
     crumb: 'For sleep clinics',
     breadcrumbs: productsSleep,
     description:
-      'Aegis Sleep Tool for sleep clinics: a first-draft sleep study score for your reviewers, built with Canadian sleep centres. Request a demo.',
+      'Aegis Sleep Scoring Tool for sleep clinics: a first-draft sleep study score for your reviewers, built with Canadian sleep centres. Request a demo.',
     updated: '2026-12-12',
     about: [`${SITE_URL}/sleep-tool/#product`],
     faqs: clinicFaqs,
     body: () => `
 ${hero({
-  eyebrow: 'Sleep Tool · For clinics',
+  eyebrow: 'Sleep Scoring Tool · For clinics',
   title: 'For sleep clinics',
   lead: 'Aegis is built with Canadian sleep centres to take the first pass of manual scoring off your team, so skilled staff can spend their time on review and patients.',
   actions: [
@@ -296,11 +296,11 @@ ${cta({
 
   {
     path: '/demo/',
-    title: 'Aegis Sleep Tool demo | Score a PSG under AASM v3',
-    crumb: 'Sleep Tool demo',
+    title: 'Aegis Sleep Scoring Tool demo | Score a PSG under AASM v3',
+    crumb: 'Sleep Scoring Tool demo',
     breadcrumbs: productsSleep,
     description:
-      'Try the Aegis Sleep Tool demo: upload a public or de-identified overnight PSG (EDF/EDF+) and see sleep stages, apneas, hypopneas, desaturations, arousals and leg movements scored under the AASM Manual v3.',
+      'Try the Aegis Sleep Scoring Tool demo: upload a public or de-identified overnight PSG (EDF/EDF+) and see sleep stages, apneas, hypopneas, desaturations, arousals and leg movements scored under the AASM Manual v3.',
     updated: '2026-12-12',
     about: [`${SITE_URL}/sleep-tool/#product`],
     faqs: demoFaqs,
@@ -308,13 +308,13 @@ ${cta({
       {
         '@type': 'WebApplication',
         '@id': `${DEMO_URL}#app`,
-        name: 'Aegis Sleep Tool demo',
+        name: 'Aegis Sleep Scoring Tool demo',
         url: DEMO_URL,
         applicationCategory: 'HealthApplication',
         operatingSystem: 'Web',
         browserRequirements: 'Requires a modern web browser and an access code.',
         description:
-          'Demonstration of the Aegis Sleep Tool. Scores public or de-identified EDF/EDF+ polysomnography recordings under the AASM Manual v3 and compares against optional technologist (Sleepware RML) scoring. Not for diagnosis; not a medical device.',
+          'Demonstration of the Aegis Sleep Scoring Tool. Scores public or de-identified EDF/EDF+ polysomnography recordings under the AASM Manual v3 and compares against optional technologist (Sleepware RML) scoring. Not for diagnosis; not a medical device.',
         isPartOf: { '@id': `${SITE_URL}/sleep-tool/#product` },
         provider: { '@id': `${SITE_URL}/#organization` },
         contributor: { '@type': 'Organization', name: ORG.partner.name, url: ORG.partner.url },
@@ -322,7 +322,7 @@ ${cta({
     ],
     body: () => `
 ${hero({
-  eyebrow: 'Aegis Sleep Tool · Demo · AASM v3',
+  eyebrow: 'Aegis Sleep Scoring Tool · Demo · AASM v3',
   title: 'Score a sleep study. Review it like a physician.',
   lead: 'Upload an overnight PSG as EDF. The Aegis agent scores sleep stages, apneas, hypopneas, desaturations, arousals and leg movements under the AASM Manual v3, and drafts the numbers a sleep physician signs off. Add your technologist\'s RML scoring to see how closely it agrees.',
   actions: [
@@ -378,7 +378,7 @@ ${cta({
   text: 'The demo runs on its own secure subdomain so uploads stay isolated from the rest of the site.',
   actions: [
     ['Open the demo', DEMO_URL, 'primary'],
-    ['Talk to the clinical team', `mailto:${ORG.email}?subject=Sleep%20Tool%20demo`, 'ghost'],
+    ['Talk to the clinical team', `mailto:${ORG.email}?subject=Sleep%20Scoring%20Tool%20demo`, 'ghost'],
   ],
 })}`,
   },
