@@ -101,7 +101,7 @@ ${faqSection(socFaqs, 'About Aegis SOC')}
 ${cta({
   title: 'Work with us on Aegis SOC',
   text: 'We are looking for security teams to try Aegis SOC on real alert volume and help shape it.',
-  actions: [[`Email ${ORG.email}`, `mailto:${ORG.email}?subject=Aegis%20SOC%20design%20partner`, 'light']],
+  actions: [[`Email ${ORG.email}`, `mailto:${ORG.email}?subject=Aegis%20SOC%20design%20partner`, 'primary']],
 })}`,
   },
 
@@ -263,7 +263,7 @@ ${faqSection(securityFaqs, 'Security and compliance questions')}
 ${cta({
   title: 'Security and compliance enquiries',
   text: 'Hospital IT, privacy and procurement teams can request documentation and ask questions.',
-  actions: [[`Email ${ORG.technicalEmail}`, `mailto:${ORG.technicalEmail}?subject=Security%20and%20compliance%20question`, 'light']],
+  actions: [[`Email ${ORG.technicalEmail}`, `mailto:${ORG.technicalEmail}?subject=Security%20and%20compliance%20question`, 'primary']],
 })}`,
   },
 

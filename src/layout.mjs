@@ -92,33 +92,43 @@ export const intendedUse = () => `
   <p>The Aegis Sleep Tool is not currently offered for independent commercial diagnostic use. It is limited to validation, pilot evaluation and investigational research while Health Canada MDEL and FDA requirements are completed.</p>
 </aside>`;
 
-export function cta({ title, text, actions }) {
+export function cta({ title, text, actions, note = '', eyebrow = '' }) {
   return `
 <section class="cta">
-  <div class="wrap cta-inner">
-    <div><h2>${title}</h2><p>${text}</p></div>
-    <div class="actions">${actions.map(button).join('')}</div>
+  <div class="wrap">
+    <div class="cta-card">
+      <div class="cta-copy">
+        ${eyebrow ? `<p class="eyebrow">${eyebrow}</p>` : ''}
+        <h2>${title}</h2>
+        <p>${text}</p>
+        ${note ? `<p class="cta-note">${note}</p>` : ''}
+      </div>
+      <div class="actions">${actions.map(button).join('')}</div>
+    </div>
   </div>
 </section>`;
 }
 
 export const demoCta = () =>
   cta({
+    eyebrow: 'Demo',
     title: 'Try the Aegis Sleep Tool demo',
     text: 'Upload a public or de-identified overnight PSG and see how the Aegis agent scores it under the AASM Manual v3. Access codes are reviewed by the Aegis team.',
     actions: [
-      ['Open the demo', DEMO_URL, 'light'],
-      ['About the demo', '/demo/', 'ghost-light'],
+      ['Open the demo', DEMO_URL, 'primary'],
+      ['About the demo', '/demo/', 'ghost'],
     ],
   });
 
 export const contactCta = (subject = 'Enquiry about Aegis') =>
   cta({
     title: 'Talk to Aegis',
-    text: `Sleep clinics, security teams, investors and collaborators can write to us directly. For technical, security or validation questions, use ${ORG.technicalEmail}.`,
+    eyebrow: 'Contact',
+    text: 'Sleep clinics, security teams, investors and collaborators can write to us directly.',
+    note: `<span>General: <a href="mailto:${ORG.email}">${ORG.email}</a></span><span>Technical, security and validation: <a href="mailto:${ORG.technicalEmail}">${ORG.technicalEmail}</a></span>`,
     actions: [
-      [`Email ${ORG.email}`, `mailto:${ORG.email}?subject=${encodeURIComponent(subject)}`, 'light'],
-      ['Contact page', '/contact/', 'ghost-light'],
+      ['Email us', `mailto:${ORG.email}?subject=${encodeURIComponent(subject)}`, 'primary'],
+      ['Contact page', '/contact/', 'ghost'],
     ],
   });
 

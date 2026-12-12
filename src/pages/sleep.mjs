@@ -128,7 +128,7 @@ ${demoCta()}
 ${cta({
   title: 'Request a demo or ask a question',
   text: 'Tell us about your clinic and how studies are scored today. We will show how the Sleep Tool handles a study.',
-  actions: [[`Email ${ORG.email}`, `mailto:${ORG.email}?subject=Sleep%20Tool%20demo%20request`, 'light']],
+  actions: [[`Email ${ORG.email}`, `mailto:${ORG.email}?subject=Sleep%20Tool%20demo%20request`, 'primary']],
 })}`,
   },
 
@@ -195,7 +195,7 @@ ${faqSection(solutionFaqs, 'Technical questions')}
 ${cta({
   title: 'Ask the technical team',
   text: 'Integration, data formats, security questions and validation material are handled by the technical team.',
-  actions: [[`Email ${ORG.technicalEmail}`, `mailto:${ORG.technicalEmail}`, 'light']],
+  actions: [[`Email ${ORG.technicalEmail}`, `mailto:${ORG.technicalEmail}`, 'primary']],
 })}`,
   },
 
@@ -249,7 +249,7 @@ ${faqSection(validationFaqs, 'Validation questions')}
 ${cta({
   title: 'Request validation data',
   text: 'Tell us who you are and what you need to evaluate. The technical team will reply with the material that applies.',
-  actions: [[`Email ${ORG.technicalEmail}`, `mailto:${ORG.technicalEmail}?subject=Request%20for%20validation%20data`, 'light']],
+  actions: [[`Email ${ORG.technicalEmail}`, `mailto:${ORG.technicalEmail}?subject=Request%20for%20validation%20data`, 'primary']],
 })}`,
   },
 
@@ -290,7 +290,7 @@ ${faqSection(clinicFaqs, 'Clinic questions')}
 ${cta({
   title: 'See Aegis run a study',
   text: 'Describe how your clinic records and scores studies today. Our clinical team will show how Aegis scores a study and how it fits with your systems.',
-  actions: [[`Email ${ORG.email}`, `mailto:${ORG.email}?subject=Demo%20request%20from%20a%20sleep%20clinic`, 'light']],
+  actions: [[`Email ${ORG.email}`, `mailto:${ORG.email}?subject=Demo%20request%20from%20a%20sleep%20clinic`, 'primary']],
 })}`,
   },
 
@@ -377,8 +377,8 @@ ${cta({
   title: 'Ready to try it?',
   text: 'The demo runs on its own secure subdomain so uploads stay isolated from the rest of the site.',
   actions: [
-    ['Open the demo', DEMO_URL, 'light'],
-    ['Talk to the clinical team', `mailto:${ORG.email}?subject=Sleep%20Tool%20demo`, 'ghost-light'],
+    ['Open the demo', DEMO_URL, 'primary'],
+    ['Talk to the clinical team', `mailto:${ORG.email}?subject=Sleep%20Tool%20demo`, 'ghost'],
   ],
 })}`,
   },
