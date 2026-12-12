@@ -133,7 +133,7 @@ export const GUIDES = [
 <h2>Guardrails</h2>
 <p>An agent that can act on a network has to be held to account. Three guardrails make that practical: no response action runs until an analyst approves it; every agent step, note, approval and decision is written to an audit log; and agents show the evidence behind each finding so analysts can check the work instead of trusting it.</p>
 <h2>Aegis SOC</h2>
-<p><a href="/soc/">Aegis SOC</a> is built around these guardrails. It is running in the Aegis lab, and Aegis is looking for security teams to join as design partners.</p>`,
+<p><a href="/soc/">Aegis SOC</a> is built around these guardrails. It is running in the Aegis lab, and security teams can request early access.</p>`,
     related: [['Aegis SOC', '/soc/'], ['Agentic vs generative AI', '/resources/agentic-vs-generative-ai/']],
   },
   {

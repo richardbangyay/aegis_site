@@ -4,7 +4,7 @@ import { SITE_URL, ORG, DEMO_URL } from '../site.mjs';
 export const companyFaqs = [
   ['What does Ascend Aegis do?', 'Ascend Aegis Corporation, based in Toronto, is an agentic AI company. Its agents do the long first pass on high-stakes work and a person makes the decision. Its first product, the Aegis Sleep Tool, scores overnight sleep studies and is in validation with Canadian sleep clinics. Its second product, Aegis SOC, is an agentic security operations centre and is running in the Aegis lab.'],
   ['What is the difference between generative and agentic AI?', 'Generative AI writes and summarises, for example a draft sleep report or an incident summary. Agentic AI carries a task through several steps, for example checking a recording for quality problems and scoring it, or gathering context on a security alert and proposing a response. In Aegis products a qualified person reviews and approves every result.'],
-  ['What is Aegis SOC?', 'Aegis SOC is an agentic security operations centre (SOC). Agents triage alerts, investigate cases, run threat hunts, and draft detections, response plans and reports. Any response action waits for an analyst to approve it, and every agent step is written to an audit log. It is running in our lab and we are looking for design partners.'],
+  ['What is Aegis SOC?', 'Aegis SOC is an agentic security operations centre (SOC). Agents triage alerts, investigate cases, run threat hunts, and draft detections, response plans and reports. Any response action waits for an analyst to approve it, and every agent step is written to an audit log. It is running in our lab and security teams can request early access.'],
   ['Which medical fields does Aegis work in?', 'Sleep medicine is the first field and the only one with a product in validation. The team also has experience in cardiac image analysis and clinical image analysis, which apply to cardiology and radiology, and in the data quality and record-keeping that cell therapy manufacturing depends on. Each new field needs its own clinical partners, data and regulatory work.'],
   ['What are edge computing and mesh networking, and why does Aegis use them?', 'Edge computing means analysis runs close to where the data is created, such as inside a clinic. Mesh networking means sites and devices can connect to each other, not only to one central server. Together they are designed to let Aegis keep working when an internet connection is slow, interrupted or unavailable.'],
   ['Is the Aegis Sleep Tool approved for clinical use?', 'Not yet. The Sleep Tool is limited to validation, pilot evaluation and investigational research. Aegis is working through a Health Canada Medical Device Establishment Licence (MDEL) and FDA requirements.'],
@@ -16,7 +16,7 @@ export const companyFaqs = [
 const socFaqs = [
   ['What is an agentic SOC?', 'A security operations centre (SOC) where AI agents carry out the repetitive steps of security work: triaging alerts, gathering evidence, investigating cases and drafting responses. Analysts direct the work and make the decisions.'],
   ['Does Aegis SOC take actions on its own?', 'No. Agents can investigate and propose actions, but a response action only runs after an analyst approves it. Every step is recorded in the audit log.'],
-  ['Is Aegis SOC available?', 'Aegis SOC is running in our lab environment. We are looking for a small number of security teams to work with us as design partners.'],
+  ['Is Aegis SOC available?', 'Aegis SOC is running in our lab environment. A small number of security teams can request early access.'],
   ['How does it relate to the Aegis Sleep Tool?', 'Both products use the same Aegis agent loop: watch, investigate, draft, approve, record. The Sleep Tool watches a night of sleep. Aegis SOC watches a network.'],
 ];
 
@@ -55,7 +55,7 @@ export default [
         operatingSystem: 'Web',
         url: `${SITE_URL}/soc/`,
         description:
-          'An agentic security operations centre. AI agents triage alerts, investigate cases, run threat hunts and draft detections, response plans and reports. An analyst approves every action and every step is written to an audit log. Running in the Aegis lab; design partners wanted.',
+          'An agentic security operations centre. AI agents triage alerts, investigate cases, run threat hunts and draft detections, response plans and reports. An analyst approves every action and every step is written to an audit log. Running in the Aegis lab; early access open to security teams.',
         publisher: { '@id': `${SITE_URL}/#organization` },
         featureList: ['Alert triage', 'Case investigation', 'Response planning with approval queue', 'Threat hunting', 'Detection engineering', 'Reporting', 'Full audit log'],
       },
@@ -66,10 +66,10 @@ ${hero({
   title: 'An agentic SOC that never stops watching.',
   lead: 'Aegis SOC agents triage alerts, investigate cases, hunt for threats and draft the response, around the clock. Your analysts approve every action, and every step is on the record.',
   actions: [
-    ['Become a design partner', `mailto:${ORG.email}?subject=Aegis%20SOC%20design%20partner`],
+    ['Request early access', `mailto:${ORG.email}?subject=Aegis%20SOC%20early%20access`],
     ['How it works', '#how-it-works', 'ghost'],
   ],
-  aside: `<p class="pill pill-soc">Running in the Aegis lab · design partners wanted</p>
+  aside: `<p class="pill pill-soc">Running in the Aegis lab · early access open</p>
   <ol class="flow">${['Alert', 'Spot-check', 'Case', 'Investigate', 'Propose response', 'Analyst approves', 'Audit log'].map((s) => `<li>${s}</li>`).join('')}</ol>`,
 })}
 ${section({
@@ -99,9 +99,9 @@ ${section({
 })}
 ${faqSection(socFaqs, 'About Aegis SOC')}
 ${cta({
-  title: 'Work with us on Aegis SOC',
-  text: 'We are looking for security teams to try Aegis SOC on real alert volume and help shape it.',
-  actions: [[`Email ${ORG.email}`, `mailto:${ORG.email}?subject=Aegis%20SOC%20design%20partner`, 'primary']],
+  title: 'Request early access to Aegis SOC',
+  text: 'We are opening Aegis SOC to a small number of security teams who want to try it on real alert volume and help shape it.',
+  actions: [['Request early access', `mailto:${ORG.email}?subject=Aegis%20SOC%20early%20access`, 'primary']],
 })}`,
   },
 
@@ -378,7 +378,7 @@ ${section({
     ['Aegis Sleep Tool', 'Clinical validation with Canadian sleep centres; 4,000 patient files ingested for training.', 'In validation'],
     ['Sleep Tool demo', `Public demo at <a href="${DEMO_URL}">sleep.aaegis-ai.com</a> with clinical partner ${ORG.partner.name}.`, 'Live'],
     ['Regulatory', 'Health Canada MDEL in progress; FDA 510(k) pre-submission scheduled.', 'In progress'],
-    ['Aegis SOC', 'Agentic security operations centre running in the Aegis lab.', 'Design partners wanted'],
+    ['Aegis SOC', 'Agentic security operations centre running in the Aegis lab.', 'Early access'],
   ]),
 })}
 ${section({
@@ -403,14 +403,14 @@ ${contactCta('Investor enquiry')}`,
 ${hero({
   eyebrow: 'Contact',
   title: 'Talk to Aegis',
-  lead: 'Sleep clinics, security teams looking to become design partners for Aegis SOC, investors and collaborators can write to us directly.',
+  lead: 'Sleep clinics, security teams interested in early access to Aegis SOC, investors and collaborators can write to us directly.',
 })}
 ${section({
   body: cards([
     { title: 'General enquiries', text: `<a href="mailto:${ORG.email}?subject=Enquiry%20about%20Aegis">${ORG.email}</a><br>Partnerships, investors, press and everything else.` },
     { title: 'Technical, security and validation', text: `<a href="mailto:${ORG.technicalEmail}">${ORG.technicalEmail}</a><br>Integration, data formats, security documentation and validation material.` },
     { title: 'Sleep clinic demos', text: `<a href="mailto:${ORG.email}?subject=Demo%20request%20from%20a%20sleep%20clinic">Request a clinic demo</a><br>Or try the <a href="/demo/">online demo</a> with de-identified data.` },
-    { title: 'Aegis SOC design partners', text: `<a href="mailto:${ORG.email}?subject=Aegis%20SOC%20design%20partner">Become a design partner</a><br>For security teams with real alert volume.` },
+    { title: 'Aegis SOC early access', text: `<a href="mailto:${ORG.email}?subject=Aegis%20SOC%20early%20access">Request early access</a><br>For security teams with real alert volume.` },
     { title: 'Office', text: `<address>${ORG.name}<br>${ORG.address.street}<br>${ORG.address.city}, ${ORG.address.region}, Canada ${ORG.address.postalCode}</address>` },
   ]),
 })}

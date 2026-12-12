@@ -56,25 +56,25 @@ export const NEWS = [
     related: [['Clinical validation', '/clinical-validation/'], ['Security & compliance roadmap', '/security-compliance/']],
   },
   {
-    path: '/news/aegis-soc-design-partners/',
+    path: '/news/aegis-soc-early-access/',
     date: '2026-12-12',
     tag: 'Product',
-    title: 'Aegis SOC is looking for design partners',
-    short: 'Aegis SOC design partners',
+    title: 'Aegis SOC opens early access for security teams',
+    short: 'Aegis SOC early access',
     description:
-      'Aegis SOC, an agentic security operations centre running in the Aegis lab, is looking for a small number of security teams to try it on real alert volume.',
+      'Aegis SOC, an agentic security operations centre running in the Aegis lab, is opening early access to a small number of security teams who want to try it on real alert volume.',
     summary: [
       'Aegis SOC agents triage alerts, investigate cases, hunt threats and draft detections, responses and reports.',
       'No response action runs until an analyst approves it, and every step goes to an audit log.',
-      'Aegis is looking for a small number of security teams as design partners.',
+      'A small number of security teams can request early access.',
     ],
     content: `
-<p>Aegis SOC is an agentic security operations centre. It is running in the Aegis lab, and Ascend Aegis is now looking for a small number of security teams to work with it as design partners.</p>
-<h2>What design partners get</h2>
-<p>Design partners try Aegis SOC on real alert volume and help shape it. Agents spot-check incoming alerts, open and investigate cases, run hunts from analyst hypotheses, and draft detection rules, response plans and reports.</p>
+<p>Aegis SOC is an agentic security operations centre. It is running in the Aegis lab, and Ascend Aegis is now opening early access to a small number of security teams.</p>
+<h2>What early access includes</h2>
+<p>Early-access teams try Aegis SOC on real alert volume and help shape it. Agents spot-check incoming alerts, open and investigate cases, run hunts from analyst hypotheses, and draft detection rules, response plans and reports.</p>
 <h2>Analysts stay in command</h2>
 <p>Every response action waits in an approval queue until an analyst approves, rejects or escalates it. Agents show the evidence and reasoning behind each finding, and every agent step, note, approval and decision is written to an audit log.</p>
-<p><a href="/soc/">Learn about Aegis SOC</a> or email <a href="mailto:${ORG.email}?subject=Aegis%20SOC%20design%20partner">${ORG.email}</a> to apply.</p>`,
+<p><a href="/soc/">Learn about Aegis SOC</a> or email <a href="mailto:${ORG.email}?subject=Aegis%20SOC%20early%20access">${ORG.email}</a> to request early access.</p>`,
     related: [['Aegis SOC', '/soc/'], ['What is an agentic SOC?', '/resources/what-is-an-agentic-soc/']],
   },
 ];

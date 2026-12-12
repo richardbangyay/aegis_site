@@ -119,7 +119,7 @@ Key facts:
 - Principle: AI agents do the first pass; a qualified person approves every decision; every step is kept in an audit trail.
 - Aegis Sleep Tool: scores overnight sleep studies (polysomnography) under AASM rules and drafts a report for physician sign-off. In clinical validation with Canadian sleep centres; 4,000 patient files ingested for training. Health Canada MDEL in progress; FDA 510(k) pre-submission scheduled. Not currently offered for independent commercial diagnostic use.
 - Aegis Sleep Tool demo: ${DEMO_URL} (access code required; public or de-identified EDF/EDF+ data only; not for diagnosis). Clinical partner: ${ORG.partner.name}
-- Aegis SOC: agentic security operations centre; running in the Aegis lab; design partners wanted.
+- Aegis SOC: agentic security operations centre; running in the Aegis lab; early access open to security teams.
 - Contact: ${ORG.email} (general), ${ORG.technicalEmail} (technical, security, validation).
 
 ## Products
