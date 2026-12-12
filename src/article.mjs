@@ -36,11 +36,14 @@ export function articlePage(a, { kind, parent, parentLabel, related = [] }) {
     ],
     body: () => `
 <article class="article">
-  <header class="article-head wrap">
+  <header class="hero article-head">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
     <p class="eyebrow">${a.kicker || parentLabel}</p>
     <h1>${a.title}</h1>
     <p class="lead">${a.description}</p>
     <p class="byline">By Ascend Aegis · <time datetime="${a.date}">${fmt(a.date)}</time>${a.updated && a.updated !== a.date ? ` · Updated <time datetime="${a.updated}">${fmt(a.updated)}</time>` : ''}</p>
+    </div>
   </header>
   ${a.summary ? `<div class="wrap"><aside class="tldr" aria-label="Key points"><h2 class="h4">Key points</h2><ul>${a.summary.map((s) => `<li>${s}</li>`).join('')}</ul></aside></div>` : ''}
   <div class="wrap"><div class="prose">${a.content}</div></div>
