@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="165 100 270 270" role="img" aria-label="AEGIS">
+<title>AEGIS</title>
+<defs>
+    <linearGradient id="aegis-center-grad" gradientUnits="userSpaceOnUse" x1="300" y1="157" x2="300" y2="308">
+      <stop offset="0%" stop-color="#166FB8" />
+      <stop offset="45%" stop-color="#114E91" />
+      <stop offset="85%" stop-color="#0A2254" />
+      <stop offset="100%" stop-color="#0A2254" />
+    </linearGradient>
+    <linearGradient id="aegis-side-grad" gradientUnits="userSpaceOnUse" x1="300" y1="214" x2="300" y2="318">
+      <stop offset="0%" stop-color="#166FB8" />
+      <stop offset="45%" stop-color="#114D8F" />
+      <stop offset="88%" stop-color="#0A2254" />
+      <stop offset="100%" stop-color="#0A2254" />
+    </linearGradient>
+  </defs><rect x="165" y="100" width="270" height="270" rx="54" fill="#FFFFFF"/><g id="aegis-emblem">
+    <path d="M 287 108 L 201 161 C 201 242.3, 226.8 302.6, 283 349 L 283 315 L 270 315 L 270 318 C 236 284, 215 234, 215 169.5 L 287 125 Z" fill="#0A2254" />
+    <path d="M 313 108 L 399 161 C 399 242.3, 373.2 302.6, 317 349 L 317 315 L 330 315 L 330 318 C 364 284, 385 234, 385 169.5 L 313 125 Z" fill="#0A2254" />
+    <path d="M 270 320 L 270 234.5 L 263 232 L 283 214 L 283 320 Z" fill="url(#aegis-side-grad)" />
+    <path d="M 330 320 L 330 234.5 L 337 232 L 317 214 L 317 320 Z" fill="url(#aegis-side-grad)" />
+    <path d="M 300 157 L 319 199 L 307 194.5 L 307 357 L 300 362 L 293 357 L 293 194.5 L 281 199 Z" fill="url(#aegis-center-grad)" />
+  </g></svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="195 100 950 270" role="img" aria-label="AEGIS">
+<title>AEGIS</title>
+<defs>
+    <linearGradient id="aegis-center-grad" gradientUnits="userSpaceOnUse" x1="300" y1="157" x2="300" y2="308">
+      <stop offset="0%" stop-color="#8FD8FF" />
+      <stop offset="45%" stop-color="#4FB0EE" />
+      <stop offset="85%" stop-color="#3D8FD6" />
+      <stop offset="100%" stop-color="#3D8FD6" />
+    </linearGradient>
+    <linearGradient id="aegis-side-grad" gradientUnits="userSpaceOnUse" x1="300" y1="214" x2="300" y2="318">
+      <stop offset="0%" stop-color="#8FD8FF" />
+      <stop offset="45%" stop-color="#4FB0EE" />
+      <stop offset="88%" stop-color="#3D8FD6" />
+      <stop offset="100%" stop-color="#3D8FD6" />
+    </linearGradient>
+  </defs><g id="aegis-emblem">
+    <path d="M 287 108 L 201 161 C 201 242.3, 226.8 302.6, 283 349 L 283 315 L 270 315 L 270 318 C 236 284, 215 234, 215 169.5 L 287 125 Z" fill="#FFFFFF" />
+    <path d="M 313 108 L 399 161 C 399 242.3, 373.2 302.6, 317 349 L 317 315 L 330 315 L 330 318 C 364 284, 385 234, 385 169.5 L 313 125 Z" fill="#FFFFFF" />
+    <path d="M 270 320 L 270 234.5 L 263 232 L 283 214 L 283 320 Z" fill="url(#aegis-side-grad)" />
+    <path d="M 330 320 L 330 234.5 L 337 232 L 317 214 L 317 320 Z" fill="url(#aegis-side-grad)" />
+    <path d="M 300 157 L 319 199 L 307 194.5 L 307 357 L 300 362 L 293 357 L 293 194.5 L 281 199 Z" fill="url(#aegis-center-grad)" />
+  </g><g transform="translate(122.0 -679.1) scale(2.2)"><g id="aegis-wordmark">
+    <path d="M 166.4 392 L 173.6 392 L 200 439 L 192.6 439 L 170 398.8 L 147.4 439 L 140 439 Z" fill="#FFFFFF" />
+    <path d="M 271 395.1 L 230.1 395.1 L 230.1 435.9 L 271 435.9 M 230.1 415.5 L 266.5 415.5" fill="none" stroke="#FFFFFF" stroke-width="6.2" stroke-linecap="butt" stroke-linejoin="miter" />
+    <path d="M 344.2 403.5 C 339.5 397.8, 332 395.1, 323 395.1 C 308 395.1, 299.1 403.2, 299.1 415.5 C 299.1 427.8, 308 435.9, 323 435.9 C 334.5 435.9, 345.9 432.5, 345.9 426 L 345.9 416.2 L 324.5 416.2" fill="none" stroke="#FFFFFF" stroke-width="6.2" stroke-linecap="butt" stroke-linejoin="miter" />
+    <line x1="381" y1="392" x2="381" y2="439" stroke="#FFFFFF" stroke-width="6.2" />
+    <path d="M 456.8 401.5 C 451.8 396.8, 445 395.1, 436.5 395.1 C 424.5 395.1, 416.8 398.6, 416.8 404.8 C 416.8 411.8, 424.5 413.6, 437.5 415.1 C 450.5 416.6, 457.9 418.8, 457.9 425.8 C 457.9 432.2, 449.5 435.9, 436.5 435.9 C 426.5 435.9, 419.5 434.0, 414.5 429.6" fill="none" stroke="#FFFFFF" stroke-width="6.2" stroke-linecap="butt" />
+  </g></g></svg>

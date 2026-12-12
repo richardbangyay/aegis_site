@@ -1,0 +1,13 @@
+{
+  "name": "aegis-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ascend Aegis marketing site (aaegis-ai.com): static, multi-page, GEO-ready, hosted on Azure Static Web Apps.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node build.mjs",
+    "serve": "node build.mjs && python3 -m http.server 8080 -d dist",
+    "images": "node scripts/make-images.cjs"
+  }
+}
