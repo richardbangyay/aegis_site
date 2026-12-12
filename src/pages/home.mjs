@@ -6,7 +6,7 @@ export default {
   path: '/',
   title: 'Ascend Aegis | AI agents that keep watch',
   description:
-    'Ascend Aegis is an agentic AI company in Toronto. Its agents do the long first pass on high-stakes work, and a person makes the decision. Products: the Aegis Sleep Tool for sleep studies and Aegis SOC, an agentic security operations centre.',
+    'Ascend Aegis is an agentic AI company in Toronto. Its agents do the long first pass on high-stakes work, and a person makes the decision. Products: the Aegis Sleep Scoring Tool for sleep studies and AegisIQ Agentic SOC, a security operations centre run by AI agents.',
   updated: '2026-12-12',
   schema: [
     {
@@ -25,14 +25,14 @@ ${hero({
   title: 'Purpose-built AI.<br>Powerful possibilities.',
   lead: 'Our AI agents handle complex analysis, surface critical insights and support human experts across high-stakes environments, from healthcare diagnostics to cybersecurity operations.',
   actions: [
-    ['Try the Sleep Tool demo', '/demo/'],
+    ['Try the Sleep Scoring Tool demo', '/demo/'],
     ['See our products', '/sleep-tool/', 'ghost'],
   ],
   aside: `<dl class="facts">
     <div><dt>Company</dt><dd>Ascend Aegis Corporation, Toronto</dd></div>
     <div><dt>Focus</dt><dd>Agentic AI for high-stakes work</dd></div>
-    <div><dt>Product 01</dt><dd>Aegis Sleep Tool · in clinical validation</dd></div>
-    <div><dt>Product 02</dt><dd>Aegis SOC · running in our lab</dd></div>
+    <div><dt>Product 01</dt><dd>Aegis Sleep Scoring Tool · in clinical validation</dd></div>
+    <div><dt>Product 02</dt><dd>AegisIQ Agentic SOC · running in our lab</dd></div>
     <div><dt>Principle</dt><dd>A person approves every decision</dd></div>
   </dl>`,
 })}
@@ -44,23 +44,23 @@ ${section({
     [
       {
         kicker: 'Product 01 · Watches a night of sleep',
-        title: 'Aegis Sleep Tool',
+        title: 'Aegis Sleep Scoring Tool',
         href: '/sleep-tool/',
         meta: 'In clinical validation',
         tone: 'sleep',
         text: 'Agents check an overnight sleep study for quality problems, score it in 30-second segments following AASM rules, and prepare a draft report. A sleep physician reviews it and signs off.',
         list: ['Validation with Canadian sleep clinics', 'Health Canada MDEL in progress', 'Draft report, physician sign-off'],
-        cta: 'Explore the Sleep Tool',
+        cta: 'Explore the Sleep Scoring Tool',
       },
       {
         kicker: 'Product 02 · Watches your network',
-        title: 'Aegis SOC',
+        title: 'AegisIQ Agentic SOC',
         href: '/soc/',
         meta: 'Running in our lab',
         tone: 'soc',
         text: 'An agentic security operations centre. Agents triage alerts, investigate cases, run threat hunts and draft detections and response plans. An analyst approves every action before it happens.',
         list: ['Investigation and response agents', 'Approval gate on every action', 'Full audit trail of agent work'],
-        cta: 'Explore Aegis SOC',
+        cta: 'Explore AegisIQ Agentic SOC',
       },
     ],
     2
@@ -79,8 +79,8 @@ ${section({
   eyebrow: 'Explore',
   title: 'Find what you came for',
   body: cards([
-    { title: 'Sleep Tool demo', href: '/demo/', text: 'Upload a public or de-identified PSG and see AASM v3 scoring, AHI and ODI, and agreement with technologist scoring.', cta: 'About the demo' },
-    { title: 'Clinical validation', href: '/clinical-validation/', text: 'How the Sleep Tool is tested against expert scoring, with weekly sessions led by a board-certified sleep physician.', cta: 'Read the method' },
+    { title: 'Sleep Scoring Tool demo', href: '/demo/', text: 'Upload a public or de-identified PSG and see AASM v3 scoring, AHI and ODI, and agreement with technologist scoring.', cta: 'About the demo' },
+    { title: 'Clinical validation', href: '/clinical-validation/', text: 'How the Sleep Scoring Tool is tested against expert scoring, with weekly sessions led by a board-certified sleep physician.', cta: 'Read the method' },
     { title: 'Security & compliance', href: '/security-compliance/', text: 'SOC-certified hosting, PIPEDA, PHIPA and HIPAA design, and the MDEL, FDA, SOC 2 and ISO 27001 roadmap.', cta: 'See the roadmap' },
     { title: 'Edge and mesh architecture', href: '/architecture/', text: 'Why Aegis agents are designed to keep working when an internet connection is slow or lost.', cta: 'Read about the architecture' },
     { title: 'Resources', href: '/resources/', text: 'Plain-language guides to sleep study scoring, AHI rules, agentic AI and agentic SOCs.', cta: 'Browse resources' },

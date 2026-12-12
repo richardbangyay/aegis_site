@@ -90,7 +90,7 @@ export function faqSection(faqs, title = 'Common questions', eyebrow = 'Question
 export const intendedUse = () => `
 <aside class="notice" aria-label="Intended use">
   <h2 class="h4">Intended use</h2>
-  <p>The Aegis Sleep Tool is not currently offered for independent commercial diagnostic use. It is limited to validation, pilot evaluation and investigational research while Health Canada MDEL and FDA requirements are completed.</p>
+  <p>The Aegis Sleep Scoring Tool is not currently offered for independent commercial diagnostic use. It is limited to validation, pilot evaluation and investigational research while Health Canada MDEL and FDA requirements are completed.</p>
 </aside>`;
 
 export function cta({ title, text, actions, note = '', eyebrow = '' }) {
@@ -113,7 +113,7 @@ export function cta({ title, text, actions, note = '', eyebrow = '' }) {
 export const demoCta = () =>
   cta({
     eyebrow: 'Demo',
-    title: 'Try the Aegis Sleep Tool demo',
+    title: 'Try the Aegis Sleep Scoring Tool demo',
     text: 'Upload a public or de-identified overnight PSG and see how the Aegis agent scores it under the AASM Manual v3. Access codes are reviewed by the Aegis team.',
     actions: [
       ['Open the demo', DEMO_URL, 'primary'],
@@ -296,7 +296,7 @@ function footer() {
   </div>
   <div class="wrap footer-base">
     <p>Copyright © ${new Date().getFullYear()} ${ORG.name}. All rights reserved.</p>
-    <p>The Aegis Sleep Tool is limited to validation, pilot evaluation and investigational research. It is not a licensed medical device.</p>
+    <p>The Aegis Sleep Scoring Tool is limited to validation, pilot evaluation and investigational research. It is not a licensed medical device.</p>
   </div>
 </footer>`;
 }

@@ -9,7 +9,7 @@ export const ORG = {
   brand: 'Aegis',
   tagline: 'AI agents that keep watch',
   summary:
-    'Ascend Aegis is an agentic AI company in Toronto. Its agents do the long first pass on high-stakes work, and a person makes the decision. Products: the Aegis Sleep Tool for sleep studies and Aegis SOC, an agentic security operations centre.',
+    'Ascend Aegis is an agentic AI company in Toronto. Its agents do the long first pass on high-stakes work, and a person makes the decision. Products: the Aegis Sleep Scoring Tool for sleep studies and AegisIQ Agentic SOC, a security operations centre run by AI agents.',
   email: 'info@aaegis-ai.com',
   technicalEmail: 'technical@aaegis-ai.com',
   address: {
@@ -28,11 +28,8 @@ export const NAV = [
     label: 'Products',
     href: '/sleep-tool/',
     children: [
-      { label: 'Aegis Sleep Tool', href: '/sleep-tool/', note: 'Sleep study scoring' },
-      { label: 'How the Sleep Tool works', href: '/our-solution/', note: 'The five-step pipeline' },
-      { label: 'Clinical validation', href: '/clinical-validation/', note: 'How we measure accuracy' },
-      { label: 'For sleep clinics', href: '/for-clinics/', note: 'Pilots and demos' },
-      { label: 'Aegis SOC', href: '/soc/', note: 'Agentic security operations' },
+      { label: 'Aegis Sleep Scoring Tool', href: '/sleep-tool/', note: 'Sleep study scoring' },
+      { label: 'AegisIQ Agentic SOC', href: '/soc/', note: 'Agentic security operations' },
     ],
   },
   { label: 'How it works', href: '/how-it-works/' },
@@ -56,12 +53,12 @@ export const FOOTER = [
   {
     heading: 'Products',
     links: [
-      ['Aegis Sleep Tool', '/sleep-tool/'],
-      ['Try the Sleep Tool demo', '/demo/'],
-      ['How the Sleep Tool works', '/our-solution/'],
+      ['Aegis Sleep Scoring Tool', '/sleep-tool/'],
+      ['Try the Sleep Scoring Tool demo', '/demo/'],
+      ['How the Sleep Scoring Tool works', '/our-solution/'],
       ['Clinical validation', '/clinical-validation/'],
       ['For sleep clinics', '/for-clinics/'],
-      ['Aegis SOC', '/soc/'],
+      ['AegisIQ Agentic SOC', '/soc/'],
     ],
   },
   {

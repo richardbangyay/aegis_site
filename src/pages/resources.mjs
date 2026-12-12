@@ -43,8 +43,8 @@ export const GUIDES = [
 <h2>Events that are scored</h2>
 <p>Beyond staging, scorers mark apneas and hypopneas (pauses and reductions in breathing), oxygen desaturations, arousals (brief shifts toward wakefulness) and periodic leg movements. These feed summary measures such as the <a href="/resources/ahi-3-vs-4-percent-rule/">apnea-hypopnea index (AHI)</a>.</p>
 <h2>Why scoring is slow and variable</h2>
-<p>Done by hand, scoring a full night can take a trained technologist hours. Two expert scorers also do not agree on every epoch, because staging involves judgement. A consistent automated first draft, reviewed by clinical staff and signed off by a physician, is the approach the <a href="/sleep-tool/">Aegis Sleep Tool</a> takes.</p>`,
-    related: [['How the Aegis Sleep Tool works', '/our-solution/'], ['Try the Sleep Tool demo', '/demo/'], ['Glossary', '/resources/glossary/']],
+<p>Done by hand, scoring a full night can take a trained technologist hours. Two expert scorers also do not agree on every epoch, because staging involves judgement. A consistent automated first draft, reviewed by clinical staff and signed off by a physician, is the approach the <a href="/sleep-tool/">Aegis Sleep Scoring Tool</a> takes.</p>`,
+    related: [['How the Aegis Sleep Scoring Tool works', '/our-solution/'], ['Try the Sleep Scoring Tool demo', '/demo/'], ['Glossary', '/resources/glossary/']],
   },
   {
     path: '/resources/ahi-3-vs-4-percent-rule/',
@@ -59,7 +59,7 @@ export const GUIDES = [
       'AHI is the number of apneas and hypopneas per hour of sleep.',
       'The AASM recommended rule (1A) counts a hypopnea with a 3% desaturation or an arousal; the acceptable rule (1B), used by CMS in the US, needs a 4% desaturation.',
       'The 3% or arousal rule counts more events, so the same night can give a higher AHI.',
-      'The Aegis Sleep Tool demo reports both and lets you choose the headline number.',
+      'The Aegis Sleep Scoring Tool demo reports both and lets you choose the headline number.',
     ],
     content: `
 <h2>What AHI measures</h2>
@@ -76,8 +76,8 @@ export const GUIDES = [
 <h2>ODI</h2>
 <p>The oxygen desaturation index (ODI) counts drops in blood oxygen of a set size (commonly 3% or 4%) per hour, whether or not a breathing event is scored.</p>
 <h2>How the Aegis demo handles it</h2>
-<p>The <a href="/demo/">Aegis Sleep Tool demo</a> always reports AHI and ODI under both the 3% and 4% rules. You choose which one is shown as the headline AHI.</p>`,
-    related: [['What is sleep study scoring?', '/resources/what-is-sleep-study-scoring/'], ['Try the Sleep Tool demo', '/demo/'], ['Clinical validation', '/clinical-validation/']],
+<p>The <a href="/demo/">Aegis Sleep Scoring Tool demo</a> always reports AHI and ODI under both the 3% and 4% rules. You choose which one is shown as the headline AHI.</p>`,
+    related: [['What is sleep study scoring?', '/resources/what-is-sleep-study-scoring/'], ['Try the Sleep Scoring Tool demo', '/demo/'], ['Clinical validation', '/clinical-validation/']],
   },
   {
     path: '/resources/agentic-vs-generative-ai/',
@@ -132,9 +132,9 @@ export const GUIDES = [
 </ul>
 <h2>Guardrails</h2>
 <p>An agent that can act on a network has to be held to account. Three guardrails make that practical: no response action runs until an analyst approves it; every agent step, note, approval and decision is written to an audit log; and agents show the evidence behind each finding so analysts can check the work instead of trusting it.</p>
-<h2>Aegis SOC</h2>
-<p><a href="/soc/">Aegis SOC</a> is built around these guardrails. It is running in the Aegis lab, and security teams can request early access.</p>`,
-    related: [['Aegis SOC', '/soc/'], ['Agentic vs generative AI', '/resources/agentic-vs-generative-ai/']],
+<h2>AegisIQ Agentic SOC</h2>
+<p><a href="/soc/">AegisIQ Agentic SOC</a> is built around these guardrails. It is running in the Aegis lab, and security teams can request early access.</p>`,
+    related: [['AegisIQ Agentic SOC', '/soc/'], ['Agentic vs generative AI', '/resources/agentic-vs-generative-ai/']],
   },
   {
     path: '/resources/edge-computing-and-mesh-networking/',

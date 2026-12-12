@@ -59,7 +59,7 @@ await writeFile(
       }) +
       section({
         title: 'Popular pages',
-        body: `<ul class="plain-links">${[['Aegis Sleep Tool', '/sleep-tool/'], ['Sleep Tool demo', '/demo/'], ['Aegis SOC', '/soc/'], ['News', '/news/'], ['Contact', '/contact/']].map(([l, h]) => `<li><a href="${h}">${l}</a></li>`).join('')}</ul>`,
+        body: `<ul class="plain-links">${[['Aegis Sleep Scoring Tool', '/sleep-tool/'], ['Sleep Scoring Tool demo', '/demo/'], ['AegisIQ Agentic SOC', '/soc/'], ['News', '/news/'], ['Contact', '/contact/']].map(([l, h]) => `<li><a href="${h}">${l}</a></li>`).join('')}</ul>`,
       }),
   })
 );
@@ -117,9 +117,9 @@ await writeFile(
 Key facts:
 - Legal name: ${ORG.name}. Headquarters: ${ORG.address.street}, ${ORG.address.city}, ${ORG.address.region}, Canada ${ORG.address.postalCode}.
 - Principle: AI agents do the first pass; a qualified person approves every decision; every step is kept in an audit trail.
-- Aegis Sleep Tool: scores overnight sleep studies (polysomnography) under AASM rules and drafts a report for physician sign-off. In clinical validation with Canadian sleep centres; 4,000 patient files ingested for training. Health Canada MDEL in progress; FDA 510(k) pre-submission scheduled. Not currently offered for independent commercial diagnostic use.
-- Aegis Sleep Tool demo: ${DEMO_URL} (access code required; public or de-identified EDF/EDF+ data only; not for diagnosis). Clinical partner: ${ORG.partner.name}
-- Aegis SOC: agentic security operations centre; running in the Aegis lab; early access open to security teams.
+- Aegis Sleep Scoring Tool: scores overnight sleep studies (polysomnography) under AASM rules and drafts a report for physician sign-off. In clinical validation with Canadian sleep centres; 4,000 patient files ingested for training. Health Canada MDEL in progress; FDA 510(k) pre-submission scheduled. Not currently offered for independent commercial diagnostic use.
+- Aegis Sleep Scoring Tool demo: ${DEMO_URL} (access code required; public or de-identified EDF/EDF+ data only; not for diagnosis). Clinical partner: ${ORG.partner.name}
+- AegisIQ Agentic SOC: security operations centre run by AI agents; running in the Aegis lab; early access open to security teams.
 - Contact: ${ORG.email} (general), ${ORG.technicalEmail} (technical, security, validation).
 
 ## Products
