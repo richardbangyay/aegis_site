@@ -307,7 +307,7 @@ export function render(page) {
   const title = page.path === '/' ? page.title : `${page.title}`;
   const ga = GA_ID
     ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
-<script src="/js/ga.js" data-ga="${GA_ID}"></script>`
+<script src="/js/ga.js?v=${process.env.ASSET_JS_VER || '1'}" data-ga="${GA_ID}"></script>`
     : '';
   return `<!DOCTYPE html>
 <html lang="en-CA">
@@ -337,7 +337,7 @@ ${page.published ? `<meta property="article:published_time" content="${page.publ
 <link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt">
 <link rel="alternate" type="application/rss+xml" title="Aegis news" href="/news/feed.xml">
 <link rel="preload" href="/assets/fonts/geist-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/site.css?v=${process.env.ASSET_CSS_VER || '1'}">
 <script type="application/ld+json">${json}</script>
 ${ga}
 </head>

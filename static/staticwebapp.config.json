@@ -7,7 +7,8 @@
     { "route": "/sleep", "redirect": "https://sleep.aaegis-ai.com/", "statusCode": 302 },
     { "route": "/try", "redirect": "/demo/", "statusCode": 301 },
     { "route": "/assets/*", "headers": { "cache-control": "public, max-age=31536000, immutable" } },
-    { "route": "/css/*", "headers": { "cache-control": "public, max-age=86400" } },
+    { "route": "/css/*", "headers": { "cache-control": "public, max-age=31536000, immutable" } },
+    { "route": "/js/*", "headers": { "cache-control": "public, max-age=31536000, immutable" } },
     { "route": "/llms.txt", "headers": { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } },
     { "route": "/llms-full.txt", "headers": { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } }
   ],

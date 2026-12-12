@@ -1,5 +1,6 @@
 // Static site generator for aaegis-ai.com. No dependencies: `node build.mjs` writes ./dist.
-import { readdir, mkdir, writeFile, cp, rm } from 'node:fs/promises';
+import { readdir, mkdir, writeFile, cp, rm, readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { render, hero, section, abs } from './src/layout.mjs';
@@ -13,6 +14,11 @@ const out = join(root, 'dist');
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
 await cp(join(root, 'static'), out, { recursive: true });
+
+// Cache-busting: version CSS/JS URLs by content hash so browsers never mix new HTML with an old stylesheet.
+const hashOf = async (f) => createHash('sha256').update(await readFile(join(root, 'static', f))).digest('hex').slice(0, 10);
+process.env.ASSET_CSS_VER = await hashOf('css/site.css');
+process.env.ASSET_JS_VER = await hashOf('js/ga.js');
 
 // Collect pages from src/pages/*.mjs (each default export is a page or an array of pages).
 const pages = [];
