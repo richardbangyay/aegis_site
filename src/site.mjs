@@ -3,13 +3,17 @@ export const SITE_URL = (process.env.SITE_URL || 'https://www.aaegis-ai.com').re
 export const DEMO_URL = 'https://sleep.aaegis-ai.com/';
 export const GA_ID = process.env.GA_ID ?? 'G-RCNG3XFX6B';
 
+export const LAB_URL = 'https://lab.aegisiq.ca/login';
+export const AEGISIQ_URL = 'https://aegisiq.ca/';
+
 export const ORG = {
   name: 'Ascend Aegis Corporation',
   shortName: 'Ascend Aegis',
   brand: 'Aegis',
-  tagline: 'AI agents that keep watch',
+  tagline: 'AI agents that keep watch. Humans who make the call.',
+  blurb: 'Agentic AI for overnight clinical diagnostics and continuous cybersecurity operations.',
   summary:
-    'Ascend Aegis is an agentic AI company in Toronto. Its agents do the long first pass on high-stakes work, and a person makes the decision. Products: the Aegis Sleep Scoring Tool for sleep studies and AegisIQ Agentic SOC, a security operations centre run by AI agents.',
+    'Ascend Aegis Corporation builds verifiable agentic AI for overnight clinical diagnostics and continuous cybersecurity operations: the Aegis Sleep Scoring Tool (in clinical validation with MedSleep Inc.) and AegisIQ Agentic SOC. Agents investigate and draft; qualified humans approve every final record.',
   email: 'info@aaegis-ai.com',
   technicalEmail: 'technical@aaegis-ai.com',
   address: {
@@ -22,64 +26,36 @@ export const ORG = {
   partner: { name: 'MedSleep Inc.', url: 'https://medsleep.com/' },
 };
 
-// Top navigation. Items with `children` render as a dropdown.
+// Primary navigation (blueprint section 0): five flat items.
 export const NAV = [
-  {
-    label: 'Products',
-    href: '/sleep-tool/',
-    children: [
-      { label: 'Aegis Sleep Scoring Tool', href: '/sleep-tool/', note: 'Sleep study scoring' },
-      { label: 'AegisIQ Agentic SOC', href: '/soc/', note: 'Agentic security operations' },
-    ],
-  },
-  { label: 'How it works', href: '/how-it-works/' },
-  { label: 'Security', href: '/security-compliance/' },
+  { label: 'Products', href: '/products/' },
+  { label: 'Security', href: '/security/' },
   { label: 'News', href: '/news/' },
   { label: 'Resources', href: '/resources/' },
-  {
-    label: 'Company',
-    href: '/about/',
-    children: [
-      { label: 'About Aegis', href: '/about/', note: 'Team and expertise' },
-      { label: 'Vision', href: '/vision/', note: 'Where the platform is going' },
-      { label: 'Architecture', href: '/architecture/', note: 'Edge and mesh design' },
-      { label: 'Investors', href: '/investors/', note: 'For current and prospective investors' },
-      { label: 'Contact', href: '/contact/', note: 'Talk to the team' },
-    ],
-  },
+  { label: 'Company', href: '/company/' },
 ];
 
+// Footer columns 2 and 3. Column 1 (identity) and 4 (contact) are built in layout.mjs.
 export const FOOTER = [
   {
     heading: 'Products',
     links: [
-      ['Aegis Sleep Scoring Tool', '/sleep-tool/'],
-      ['Try the Sleep Scoring Tool demo', '/demo/'],
-      ['How the Sleep Scoring Tool works', '/our-solution/'],
-      ['Clinical validation', '/clinical-validation/'],
-      ['For sleep clinics', '/for-clinics/'],
-      ['AegisIQ Agentic SOC', '/soc/'],
+      ['Products Overview', '/products/'],
+      ['Aegis Sleep Scoring Tool', '/products/sleep-scoring/'],
+      ['Sleep Scoring Live Demo', DEMO_URL, 'Initiate_SleepDemo'],
+      ['AegisIQ Agentic SOC', '/products/aegisiq/'],
+      ['AegisIQ Site', AEGISIQ_URL],
+      ['AegisIQ Live Lab', LAB_URL, 'Initiate_AegisIQLab'],
     ],
   },
   {
-    heading: 'Learn',
+    heading: 'Company & Standards',
     links: [
-      ['How Aegis agents work', '/how-it-works/'],
-      ['Architecture', '/architecture/'],
-      ['Security & compliance', '/security-compliance/'],
-      ['Resources', '/resources/'],
-      ['Glossary', '/resources/glossary/'],
-      ['FAQ', '/faq/'],
-    ],
-  },
-  {
-    heading: 'Company',
-    links: [
-      ['About', '/about/'],
-      ['Vision', '/vision/'],
+      ['Security & Regulatory Roadmap', '/security/'],
       ['News', '/news/'],
-      ['Investors', '/investors/'],
-      ['Contact', '/contact/'],
+      ['Resources', '/resources/'],
+      ['Company', '/company/'],
+      ['AI Assistant Directory (llms.txt)', '/llms.txt'],
     ],
   },
 ];

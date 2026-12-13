@@ -1,21 +1,269 @@
 {
   "trailingSlash": "auto",
   "routes": [
-    { "route": "/register", "redirect": "/contact/", "statusCode": 301 },
-    { "route": "/sign-up", "redirect": "/contact/", "statusCode": 301 },
-    { "route": "/login", "redirect": "/investors/", "statusCode": 301 },
-    { "route": "/sleep", "redirect": "https://sleep.aaegis-ai.com/", "statusCode": 302 },
-    { "route": "/try", "redirect": "/demo/", "statusCode": 301 },
-    { "route": "/news/aegis-soc-design-partners/*", "redirect": "/news/aegis-soc-early-access/", "statusCode": 301 },
-    { "route": "/news/aegis-soc-design-partners", "redirect": "/news/aegis-soc-early-access/", "statusCode": 301 },
-    { "route": "/assets/*", "headers": { "cache-control": "public, max-age=31536000, immutable" } },
-    { "route": "/css/*", "headers": { "cache-control": "public, max-age=31536000, immutable" } },
-    { "route": "/js/*", "headers": { "cache-control": "public, max-age=31536000, immutable" } },
-    { "route": "/llms.txt", "headers": { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } },
-    { "route": "/llms-full.txt", "headers": { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } }
+    {
+      "route": "/register",
+      "redirect": "/company/",
+      "statusCode": 301
+    },
+    {
+      "route": "/register/*",
+      "redirect": "/company/",
+      "statusCode": 301
+    },
+    {
+      "route": "/sign-up",
+      "redirect": "/company/",
+      "statusCode": 301
+    },
+    {
+      "route": "/sign-up/*",
+      "redirect": "/company/",
+      "statusCode": 301
+    },
+    {
+      "route": "/login",
+      "redirect": "/company/",
+      "statusCode": 301
+    },
+    {
+      "route": "/login/*",
+      "redirect": "/company/",
+      "statusCode": 301
+    },
+    {
+      "route": "/try",
+      "redirect": "/products/sleep-scoring/",
+      "statusCode": 301
+    },
+    {
+      "route": "/try/*",
+      "redirect": "/products/sleep-scoring/",
+      "statusCode": 301
+    },
+    {
+      "route": "/sleep-tool",
+      "redirect": "/products/sleep-scoring/",
+      "statusCode": 301
+    },
+    {
+      "route": "/sleep-tool/*",
+      "redirect": "/products/sleep-scoring/",
+      "statusCode": 301
+    },
+    {
+      "route": "/our-solution",
+      "redirect": "/products/sleep-scoring/",
+      "statusCode": 301
+    },
+    {
+      "route": "/our-solution/*",
+      "redirect": "/products/sleep-scoring/",
+      "statusCode": 301
+    },
+    {
+      "route": "/clinical-validation",
+      "redirect": "/products/sleep-scoring/",
+      "statusCode": 301
+    },
+    {
+      "route": "/clinical-validation/*",
+      "redirect": "/products/sleep-scoring/",
+      "statusCode": 301
+    },
+    {
+      "route": "/for-clinics",
+      "redirect": "/products/sleep-scoring/",
+      "statusCode": 301
+    },
+    {
+      "route": "/for-clinics/*",
+      "redirect": "/products/sleep-scoring/",
+      "statusCode": 301
+    },
+    {
+      "route": "/demo",
+      "redirect": "/products/sleep-scoring/",
+      "statusCode": 301
+    },
+    {
+      "route": "/demo/*",
+      "redirect": "/products/sleep-scoring/",
+      "statusCode": 301
+    },
+    {
+      "route": "/soc",
+      "redirect": "/products/aegisiq/",
+      "statusCode": 301
+    },
+    {
+      "route": "/soc/*",
+      "redirect": "/products/aegisiq/",
+      "statusCode": 301
+    },
+    {
+      "route": "/how-it-works",
+      "redirect": "/products/",
+      "statusCode": 301
+    },
+    {
+      "route": "/how-it-works/*",
+      "redirect": "/products/",
+      "statusCode": 301
+    },
+    {
+      "route": "/architecture",
+      "redirect": "/",
+      "statusCode": 301
+    },
+    {
+      "route": "/architecture/*",
+      "redirect": "/",
+      "statusCode": 301
+    },
+    {
+      "route": "/security-compliance",
+      "redirect": "/security/",
+      "statusCode": 301
+    },
+    {
+      "route": "/security-compliance/*",
+      "redirect": "/security/",
+      "statusCode": 301
+    },
+    {
+      "route": "/about",
+      "redirect": "/company/",
+      "statusCode": 301
+    },
+    {
+      "route": "/about/*",
+      "redirect": "/company/",
+      "statusCode": 301
+    },
+    {
+      "route": "/vision",
+      "redirect": "/company/",
+      "statusCode": 301
+    },
+    {
+      "route": "/vision/*",
+      "redirect": "/company/",
+      "statusCode": 301
+    },
+    {
+      "route": "/investors",
+      "redirect": "/company/",
+      "statusCode": 301
+    },
+    {
+      "route": "/investors/*",
+      "redirect": "/company/",
+      "statusCode": 301
+    },
+    {
+      "route": "/contact",
+      "redirect": "/company/",
+      "statusCode": 301
+    },
+    {
+      "route": "/contact/*",
+      "redirect": "/company/",
+      "statusCode": 301
+    },
+    {
+      "route": "/faq",
+      "redirect": "/resources/glossary/",
+      "statusCode": 301
+    },
+    {
+      "route": "/faq/*",
+      "redirect": "/resources/glossary/",
+      "statusCode": 301
+    },
+    {
+      "route": "/news/sleep-tool-demo-launch",
+      "redirect": "/news/",
+      "statusCode": 301
+    },
+    {
+      "route": "/news/sleep-tool-demo-launch/*",
+      "redirect": "/news/",
+      "statusCode": 301
+    },
+    {
+      "route": "/news/clinical-validation-update",
+      "redirect": "/news/medsleep-clinical-validation/",
+      "statusCode": 301
+    },
+    {
+      "route": "/news/clinical-validation-update/*",
+      "redirect": "/news/medsleep-clinical-validation/",
+      "statusCode": 301
+    },
+    {
+      "route": "/news/aegis-soc-early-access",
+      "redirect": "/news/aegisiq-live-lab-launch/",
+      "statusCode": 301
+    },
+    {
+      "route": "/news/aegis-soc-early-access/*",
+      "redirect": "/news/aegisiq-live-lab-launch/",
+      "statusCode": 301
+    },
+    {
+      "route": "/news/aegis-soc-design-partners",
+      "redirect": "/news/aegisiq-live-lab-launch/",
+      "statusCode": 301
+    },
+    {
+      "route": "/news/aegis-soc-design-partners/*",
+      "redirect": "/news/aegisiq-live-lab-launch/",
+      "statusCode": 301
+    },
+    {
+      "route": "/sleep",
+      "redirect": "https://sleep.aaegis-ai.com/",
+      "statusCode": 302
+    },
+    {
+      "route": "/assets/*",
+      "headers": {
+        "cache-control": "public, max-age=31536000, immutable"
+      }
+    },
+    {
+      "route": "/css/*",
+      "headers": {
+        "cache-control": "public, max-age=31536000, immutable"
+      }
+    },
+    {
+      "route": "/js/*",
+      "headers": {
+        "cache-control": "public, max-age=31536000, immutable"
+      }
+    },
+    {
+      "route": "/llms.txt",
+      "headers": {
+        "content-type": "text/plain; charset=utf-8",
+        "cache-control": "public, max-age=3600"
+      }
+    },
+    {
+      "route": "/llms-full.txt",
+      "headers": {
+        "content-type": "text/plain; charset=utf-8",
+        "cache-control": "public, max-age=3600"
+      }
+    }
   ],
   "responseOverrides": {
-    "404": { "rewrite": "/404.html", "statusCode": 404 }
+    "404": {
+      "rewrite": "/404.html",
+      "statusCode": 404
+    }
   },
   "mimeTypes": {
     ".webmanifest": "application/manifest+json",
