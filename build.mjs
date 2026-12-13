@@ -19,6 +19,7 @@ await cp(join(root, 'static'), out, { recursive: true });
 const hashOf = async (f) => createHash('sha256').update(await readFile(join(root, 'static', f))).digest('hex').slice(0, 10);
 process.env.ASSET_CSS_VER = await hashOf('css/site.css');
 process.env.ASSET_JS_VER = await hashOf('js/ga.js');
+process.env.ASSET_SITEJS_VER = await hashOf('js/site.js');
 
 // Collect pages from src/pages/*.mjs (each default export is a page or an array of pages).
 const pages = [];
@@ -54,12 +55,12 @@ await writeFile(
       hero({
         eyebrow: '404',
         title: 'Page not found',
-        lead: 'The page may have moved when the site was reorganised into one page per topic.',
-        actions: [['Go to the home page', '/'], ['Browse resources', '/resources/', 'ghost']],
+        lead: 'The page may have moved when the site was reorganised.',
+        actions: [['Go to the home page', '/'], ['Explore Products', '/products/', 'ghost']],
       }) +
       section({
         title: 'Popular pages',
-        body: `<ul class="plain-links">${[['Aegis Sleep Scoring Tool', '/sleep-tool/'], ['Sleep Scoring Tool demo', '/demo/'], ['AegisIQ Agentic SOC', '/soc/'], ['News', '/news/'], ['Contact', '/contact/']].map(([l, h]) => `<li><a href="${h}">${l}</a></li>`).join('')}</ul>`,
+        body: `<ul class="plain-links">${[['Aegis Sleep Scoring Tool', '/products/sleep-scoring/'], ['AegisIQ Agentic SOC', '/products/aegisiq/'], ['Security & Regulatory Roadmap', '/security/'], ['News', '/news/'], ['Resources', '/resources/']].map(([l, h]) => `<li><a href="${h}">${l}</a></li>`).join('')}</ul>`,
       }),
   })
 );
@@ -104,51 +105,36 @@ Sitemap: ${SITE_URL}/sitemap.xml
 `
 );
 
-// llms.txt (https://llmstxt.org): a curated, markdown map of the site for language models.
-const link = (p) => `[${p.crumb || p.title}](${abs(p.path)})`;
-const byPath = Object.fromEntries(pages.map((p) => [p.path, p]));
-const line = (path, note) => `- [${byPath[path].crumb || byPath[path].title}](${abs(path)}): ${note || byPath[path].description}`;
+// llms.txt (https://llmstxt.org), following the blueprint's drop-in version.
 await writeFile(
   join(out, 'llms.txt'),
-  `# Ascend Aegis
+  `# Ascend Aegis Corporation
 
-> ${ORG.summary}
-
-Key facts:
-- Legal name: ${ORG.name}. Headquarters: ${ORG.address.street}, ${ORG.address.city}, ${ORG.address.region}, Canada ${ORG.address.postalCode}.
-- Principle: AI agents do the first pass; a qualified person approves every decision; every step is kept in an audit trail.
-- Aegis Sleep Scoring Tool: scores overnight sleep studies (polysomnography) under AASM rules and drafts a report for physician sign-off. In clinical validation with Canadian sleep centres; 4,000 patient files ingested for training. Health Canada MDEL in progress; FDA 510(k) pre-submission scheduled. Not currently offered for independent commercial diagnostic use.
-- Aegis Sleep Scoring Tool demo: ${DEMO_URL} (access code required; public or de-identified EDF/EDF+ data only; not for diagnosis). Clinical partner: ${ORG.partner.name}
-- AegisIQ Agentic SOC: security operations centre run by AI agents; running in the Aegis lab; early access open to security teams.
-- Contact: ${ORG.email} (general), ${ORG.technicalEmail} (technical, security, validation).
+> Ascend Aegis Corporation builds verifiable agentic AI systems for high-stakes overnight operations: clinical sleep diagnostics and continuous cybersecurity operations. Agents investigate and draft; qualified humans approve every final record.
 
 ## Products
-${line('/sleep-tool/')}
-${line('/our-solution/')}
-${line('/clinical-validation/')}
-${line('/for-clinics/')}
-${line('/demo/')}
-${line('/soc/')}
+- [Aegis Sleep Scoring Tool](${abs('/products/sleep-scoring/')}): An AASM-compliant agentic polysomnography (PSG) scoring platform in clinical validation with MedSleep Inc. Live demo: ${DEMO_URL}
+- [AegisIQ Agentic SOC](${abs('/products/aegisiq/')}): An Agentic Security Operations Centre with RBAC-bound AI agents, configurable human-in-the-loop gates and immutable audit trails, running in a live lab on simulated, labeled telemetry. Site: https://aegisiq.ca/ Lab: https://lab.aegisiq.ca/login
 
-## Company
-${line('/about/')}
-${line('/how-it-works/')}
-${line('/architecture/')}
-${line('/security-compliance/')}
-${line('/vision/')}
-${line('/investors/')}
-${line('/contact/')}
-${line('/faq/')}
+## Architecture
+Both products follow one 5-step human-in-the-loop architecture: Watch -> Investigate -> Draft -> Approve -> Record.
 
-## News
-${NEWS.map((a) => `- [${a.title}](${abs(a.path)}): ${a.description}`).join('\n')}
+## Security & Regulatory Roadmap
+- [Security & Compliance](${abs('/security/')}): Dual-track roadmap covering ISO 13485, IEC 62304, FDA 510(k) and Health Canada Class II for the Sleep Scoring Tool, and SOC 2, ISO/IEC 27001, ISO/IEC 42001 and AI red teaming for AegisIQ.
 
-## Resources
-${GUIDES.map((a) => `- [${a.title}](${abs(a.path)}): ${a.description}`).join('\n')}
-${line('/resources/glossary/')}
+## News & Resources
+- [News](${abs('/news/')}): Official corporate, clinical, and product releases.
+${NEWS.map((a) => `  - [${a.title}](${abs(a.path)})`).join('\n')}
+- [Resources](${abs('/resources/')}): Blogs, operational use cases, AASM/SOC guides and technical docs.
+${GUIDES.map((a) => `  - [${a.title}](${abs(a.path)}): ${a.description}`).join('\n')}
+  - [Glossary](${abs('/resources/glossary/')})
+
+## Contact
+- Investors, Partnerships & Press: ${ORG.email}
+- Technical, Demos & Security Documentation: ${ORG.technicalEmail}
 
 ## Optional
-- [Full site text](${SITE_URL}/llms-full.txt): every page of this site as plain text.
+- [Full site text](${SITE_URL}/llms-full.txt)
 - [Sitemap](${SITE_URL}/sitemap.xml)
 `
 );
@@ -173,7 +159,7 @@ const toText = (html) =>
 await writeFile(
   join(out, 'llms-full.txt'),
   `# Ascend Aegis: full site text\n\n> ${ORG.summary}\n\n` +
-    pages.map((p) => `---\n\nURL: ${abs(p.path)}\nTitle: ${p.title}\nDescription: ${p.description}\n\n${toText(p.body)}`).join('\n\n') +
+    pages.filter((p) => !p.noindex).map((p) => `---\n\nURL: ${abs(p.path)}\nTitle: ${p.title}\nDescription: ${p.description}\n\n${toText(p.body)}`).join('\n\n') +
     '\n'
 );
 

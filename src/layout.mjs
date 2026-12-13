@@ -1,4 +1,4 @@
-import { SITE_URL, DEMO_URL, GA_ID, ORG, NAV, FOOTER } from './site.mjs';
+import { SITE_URL, DEMO_URL, LAB_URL, AEGISIQ_URL, GA_ID, ORG, NAV, FOOTER } from './site.mjs';
 
 export const esc = (s = '') =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -9,26 +9,44 @@ export const abs = (p) => (p.startsWith('http') ? p : SITE_URL + p);
 /* Reusable content blocks                                             */
 /* ------------------------------------------------------------------ */
 
-export function hero({ eyebrow, title, lead, actions = [], aside = '' }) {
+export function hero({ eyebrow, title, lead, actions = [], aside = '', logo = '', pill = '' }) {
   return `
 <section class="hero">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap hero-inner${aside ? ' has-aside' : ''}">
     <div>
+      ${logo ? `<div class="hero-logo">${logo}</div>` : ''}
       ${eyebrow ? `<p class="eyebrow">${eyebrow}</p>` : ''}
+      ${pill ? `<p class="status-pill"><span class="dot" aria-hidden="true"></span>${pill}</p>` : ''}
       <h1>${title}</h1>
       ${lead ? `<p class="lead">${lead}</p>` : ''}
-      ${actions.length ? `<div class="actions">${actions.map(([l, h, k = 'primary']) => button([l, h, k === 'primary' ? 'light' : 'accent'])).join('')}</div>` : ''}
+      ${actions.length ? `<div class="actions">${actions.map(([l, h, k = 'primary', ev]) => button([l, h, k === 'primary' ? 'light' : 'outline-light', ev])).join('')}</div>` : ''}
     </div>
     ${aside ? `<div class="glass">${aside}</div>` : ''}
   </div>
 </section>`;
 }
 
-export function button([label, href, kind = 'primary']) {
-  const ext = /^https?:/.test(href) && !href.startsWith(SITE_URL);
-  return `<a class="btn btn-${kind}" href="${esc(href)}"${ext ? ' rel="noopener"' : ''}>${label}</a>`;
+export const isExt = (href) => /^https?:/.test(href) && !href.startsWith(SITE_URL);
+const evAttr = (ev) => (ev ? ` data-meta-event="${ev}"` : '');
+
+// External links get a visible ↗ and rel="noopener"; `ev` adds a Meta event hook (see static/js/site.js).
+export function link(label, href, ev, cls = '') {
+  const ext = isExt(href);
+  return `<a${cls ? ` class="${cls}"` : ''} href="${esc(href)}"${ext ? ' rel="noopener"' : ''}${evAttr(ev)}>${label}${ext ? ' <span aria-hidden="true">↗</span>' : ''}</a>`;
 }
+
+export function button([label, href, kind = 'primary', ev]) {
+  return link(label, href, ev, `btn btn-${kind}`);
+}
+
+export const LOGOS = {
+  aegis: (alt = 'Aegis Sleep Scoring Tool emblem', h = 44) =>
+    `<img src="/assets/brand/aegis-logo.svg" alt="${alt}" height="${h}" width="${h}" class="logo-img">`,
+  // Placeholder until the official AegisIQ Logo.svg is supplied.
+  aegisiq: (alt = 'AegisIQ Agentic SOC logo', h = 44) =>
+    `<span class="aegisiq-mark" role="img" aria-label="${alt}" style="--h:${h}px"><span>Aegis</span><strong>IQ</strong></span>`,
+};
 
 export function section({ id, eyebrow, title, intro, body = '', tone = '' }) {
   return `
@@ -88,9 +106,8 @@ export function faqSection(faqs, title = 'Common questions', eyebrow = 'Question
 }
 
 export const intendedUse = () => `
-<aside class="notice" aria-label="Intended use">
-  <h2 class="h4">Intended use</h2>
-  <p>The Aegis Sleep Scoring Tool is not currently offered for independent commercial diagnostic use. It is limited to validation, pilot evaluation and investigational research while Health Canada MDEL and FDA requirements are completed.</p>
+<aside class="notice" role="note" aria-label="Intended use notice">
+  <p><strong>Intended Use Notice:</strong> The Aegis Sleep Scoring Tool is currently undergoing clinical validation and is restricted to pilot evaluation and investigational use. It is not yet cleared by Health Canada or the U.S. FDA for standalone clinical diagnosis.</p>
 </aside>`;
 
 export function cta({ title, text, actions, note = '', eyebrow = '' }) {
@@ -110,27 +127,13 @@ export function cta({ title, text, actions, note = '', eyebrow = '' }) {
 </section>`;
 }
 
-export const demoCta = () =>
+export const contactCta = (subject = 'Ascend Aegis inquiry') =>
   cta({
-    eyebrow: 'Demo',
-    title: 'Try the Aegis Sleep Scoring Tool demo',
-    text: 'Upload a public or de-identified overnight PSG and see how the Aegis agent scores it under the AASM Manual v3. Access codes are reviewed by the Aegis team.',
-    actions: [
-      ['Open the demo', DEMO_URL, 'primary'],
-      ['About the demo', '/demo/', 'ghost'],
-    ],
-  });
-
-export const contactCta = (subject = 'Enquiry about Aegis') =>
-  cta({
-    title: 'Talk to Aegis',
+    title: 'Talk to Ascend Aegis',
     eyebrow: 'Contact',
-    text: 'Sleep clinics, security teams, investors and collaborators can write to us directly.',
-    note: `<span>General: <a href="mailto:${ORG.email}">${ORG.email}</a></span><span>Technical, security and validation: <a href="mailto:${ORG.technicalEmail}">${ORG.technicalEmail}</a></span>`,
-    actions: [
-      ['Email us', `mailto:${ORG.email}?subject=${encodeURIComponent(subject)}`, 'primary'],
-      ['Contact page', '/contact/', 'ghost'],
-    ],
+    text: 'Investors, clinical partners, security teams and press can reach the right team directly.',
+    note: `<span>General &amp; Investors: <a href="mailto:${ORG.email}" data-meta-event="Lead_InvestorInquiry">${ORG.email}</a></span><span>Technical &amp; Security: <a href="mailto:${ORG.technicalEmail}" data-meta-event="Lead_TechnicalInquiry">${ORG.technicalEmail}</a></span>`,
+    actions: [['Email us', `mailto:${ORG.email}?subject=${encodeURIComponent(subject)}`, 'primary', 'Lead_InvestorInquiry']],
   });
 
 export const prose = (html) => `<div class="wrap"><div class="prose">${html}</div></div>`;
@@ -234,40 +237,48 @@ export function graph(page) {
 /* ------------------------------------------------------------------ */
 
 function header(path) {
-  const isActive = (item) =>
-    item.href === path || (item.children || []).some((c) => c.href === path) || (item.href !== '/' && path.startsWith(item.href) && !item.children);
-  const desktop = NAV.map((item) => {
-    const cur = isActive(item);
-    if (!item.children) {
-      return `<li><a href="${item.href}"${cur ? ' aria-current="page"' : ''}>${item.label}</a></li>`;
-    }
-    return `<li class="has-menu"><a href="${item.href}"${cur ? ' class="is-active"' : ''} aria-haspopup="true">${item.label}<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
-      <ul class="menu">${item.children
-        .map((c) => `<li><a href="${c.href}"${c.href === path ? ' aria-current="page"' : ''}><strong>${c.label}</strong><span>${c.note}</span></a></li>`)
-        .join('')}</ul></li>`;
-  }).join('');
-  const mobile = NAV.map((item) =>
-    item.children
-      ? `<li><span class="m-group">${item.label}</span><ul>${item.children.map((c) => `<li><a href="${c.href}">${c.label}</a></li>`).join('')}</ul></li>`
-      : `<li><a href="${item.href}">${item.label}</a></li>`
-  ).join('');
+  const cur = (item) => path === item.href || path.startsWith(item.href);
+  const items = NAV.map((item) => `<li><a href="${item.href}"${cur(item) ? ' aria-current="page"' : ''}>${item.label}</a></li>`).join('');
   return `
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main-content">Skip to main content</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="/" aria-label="Ascend Aegis home"><img src="/assets/brand/aegis-lockup.svg" alt="AEGIS" width="113" height="28"></a>
-    <nav class="nav" aria-label="Main">
-      <ul class="nav-list">${desktop}</ul>
+    <a class="brand" href="/" aria-label="Ascend Aegis Corporation — Home"><img src="/assets/brand/aegis-lockup.svg" alt="" width="113" height="28"></a>
+    <nav class="nav" aria-label="Primary">
+      <ul class="nav-list">${items}</ul>
     </nav>
     <div class="header-actions">
-      <a class="btn btn-primary btn-sm" href="/contact/">Talk to us</a>
+      <button type="button" class="btn btn-primary btn-sm" data-open-contact aria-haspopup="dialog" aria-controls="contact-drawer">Talk to Us</button>
     </div>
     <details class="mobile-nav">
       <summary aria-label="Open menu"><span></span><span></span><span></span></summary>
-      <nav aria-label="Mobile"><ul>${mobile}<li><a class="btn btn-primary" href="/contact/">Talk to us</a></li></ul></nav>
+      <nav aria-label="Primary (mobile)"><ul>${items}<li><button type="button" class="btn btn-primary" data-open-contact aria-haspopup="dialog" aria-controls="contact-drawer">Talk to Us</button></li></ul></nav>
     </details>
   </div>
 </header>`;
+}
+
+function contactDrawer() {
+  return `
+<dialog class="drawer" id="contact-drawer" aria-labelledby="contact-title">
+  <div class="drawer-inner">
+    <button type="button" class="drawer-close" data-close-contact aria-label="Close">×</button>
+    <h2 id="contact-title">Connect with Ascend Aegis</h2>
+    <p class="drawer-sub">Select the right team for a direct response.</p>
+    <div class="drawer-path">
+      <p class="kicker">Pre-Seed Investors &amp; Partnerships</p>
+      <h3>Investors, Clinical Partners &amp; Press</h3>
+      <p>For pre-seed diligence, data room access, clinic partnerships, or media inquiries.</p>
+      <a class="btn btn-primary" href="mailto:${ORG.email}" data-meta-event="Lead_InvestorInquiry">${ORG.email}</a>
+    </div>
+    <div class="drawer-path">
+      <p class="kicker">Product Demos &amp; Security Diligence</p>
+      <h3>Technical, Demo &amp; TPRM Inquiries</h3>
+      <p>For Sleep Scoring demo access, AegisIQ live lab walkthroughs, or security documentation.</p>
+      <a class="btn btn-primary" href="mailto:${ORG.technicalEmail}" data-meta-event="Lead_TechnicalInquiry">${ORG.technicalEmail}</a>
+    </div>
+  </div>
+</dialog>`;
 }
 
 function breadcrumbs(crumbs) {
@@ -277,26 +288,25 @@ function breadcrumbs(crumbs) {
 }
 
 function footer() {
-  const a = ORG.address;
   return `
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div class="footer-brand">
-      <img src="/assets/brand/aegis-lockup-white.svg" alt="AEGIS" width="129" height="32" loading="lazy">
-      <p>${ORG.tagline}. Aegis builds agentic AI for high-stakes work, starting with sleep medicine and security operations.</p>
-      <address>
-        <strong>${ORG.name}</strong><br>
-        ${a.street}<br>${a.city}, ${a.region}, Canada ${a.postalCode}<br>
-        <a href="mailto:${ORG.email}">${ORG.email}</a>
-      </address>
+      <a href="/" aria-label="Ascend Aegis Corporation — Home"><img src="/assets/brand/aegis-lockup-white.svg" alt="" width="129" height="32" loading="lazy"></a>
+      <p><strong>${ORG.name}</strong><br>${ORG.blurb}</p>
+      <p>${ORG.address.city}, ${ORG.address.region}, Canada</p>
     </div>
     ${FOOTER.map(
-      (col) => `<nav aria-label="${col.heading}"><h2>${col.heading}</h2><ul>${col.links.map(([l, h]) => `<li><a href="${h}">${l}</a></li>`).join('')}</ul></nav>`
+      (col) => `<nav aria-label="${col.heading}"><h2>${col.heading}</h2><ul>${col.links.map(([l, h, ev]) => `<li>${link(l, h, ev)}</li>`).join('')}</ul></nav>`
     ).join('')}
+    <div><h2>Direct Contact</h2><ul>
+      <li><span class="f-label">General &amp; Investors</span><a href="mailto:${ORG.email}" data-meta-event="Lead_InvestorInquiry">${ORG.email}</a></li>
+      <li><span class="f-label">Technical &amp; Security</span><a href="mailto:${ORG.technicalEmail}" data-meta-event="Lead_TechnicalInquiry">${ORG.technicalEmail}</a></li>
+    </ul></div>
   </div>
   <div class="wrap footer-base">
-    <p>Copyright © ${new Date().getFullYear()} ${ORG.name}. All rights reserved.</p>
-    <p>The Aegis Sleep Scoring Tool is limited to validation, pilot evaluation and investigational research. It is not a licensed medical device.</p>
+    <p>© 2026–2027 ${ORG.name}. All rights reserved. · <a href="/privacy/">Privacy Policy</a> · <a href="/accessibility/">Accessibility Statement</a></p>
+    <p class="reg-notice"><strong>Regulatory Notice:</strong> The Aegis Sleep Scoring Tool is currently in clinical validation and intended for investigational and pilot evaluation use only. AegisIQ lab environments run production detection logic and AI agents on simulated, explicitly labeled telemetry.</p>
   </div>
 </footer>`;
 }
@@ -321,8 +331,8 @@ export function render(page) {
 <meta name="theme-color" content="#0f1830">
 <meta property="og:type" content="${page.ogType || 'website'}">
 <meta property="og:site_name" content="Ascend Aegis">
-<meta property="og:title" content="${esc(page.title)}">
-<meta property="og:description" content="${esc(page.description)}">
+<meta property="og:title" content="${esc(page.ogTitle || page.title)}">
+<meta property="og:description" content="${esc(page.ogDescription || page.description)}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${SITE_URL}/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -343,11 +353,13 @@ ${ga}
 </head>
 <body>
 ${header(page.path)}
-<main id="main">
+<main id="main-content" tabindex="-1"${page.metaView ? ` data-meta-view="${page.metaView}"` : ''}>
 ${page.path === '/' ? '' : breadcrumbs(crumbs)}
 ${page.body}
 </main>
 ${footer()}
+${contactDrawer()}
+<script src="/js/site.js?v=${process.env.ASSET_SITEJS_VER || '1'}" defer></script>
 </body>
 </html>
 `;

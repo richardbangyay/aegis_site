@@ -1,6 +1,6 @@
-import { hero, section, cards, contactCta, demoCta } from '../layout.mjs';
+import { hero, section, cards, contactCta, link, isExt } from '../layout.mjs';
 import { articlePage } from '../article.mjs';
-import { SITE_URL, ORG, DEMO_URL } from '../site.mjs';
+import { SITE_URL, ORG, DEMO_URL, LAB_URL } from '../site.mjs';
 
 const D = '2026-12-12';
 
@@ -43,8 +43,8 @@ export const GUIDES = [
 <h2>Events that are scored</h2>
 <p>Beyond staging, scorers mark apneas and hypopneas (pauses and reductions in breathing), oxygen desaturations, arousals (brief shifts toward wakefulness) and periodic leg movements. These feed summary measures such as the <a href="/resources/ahi-3-vs-4-percent-rule/">apnea-hypopnea index (AHI)</a>.</p>
 <h2>Why scoring is slow and variable</h2>
-<p>Done by hand, scoring a full night can take a trained technologist hours. Two expert scorers also do not agree on every epoch, because staging involves judgement. A consistent automated first draft, reviewed by clinical staff and signed off by a physician, is the approach the <a href="/sleep-tool/">Aegis Sleep Scoring Tool</a> takes.</p>`,
-    related: [['How the Aegis Sleep Scoring Tool works', '/our-solution/'], ['Try the Sleep Scoring Tool demo', '/demo/'], ['Glossary', '/resources/glossary/']],
+<p>Done by hand, scoring a full night can take a trained technologist hours. Two expert scorers also do not agree on every epoch, because staging involves judgement. A consistent automated first draft, reviewed by clinical staff and signed off by a physician, is the approach the <a href="/products/sleep-scoring/">Aegis Sleep Scoring Tool</a> takes.</p>`,
+    related: [['How the Aegis Sleep Scoring Tool works', '/products/sleep-scoring/'], ['Evaluate the Sleep Scoring Tool', '/products/sleep-scoring/#evaluate'], ['Glossary', '/resources/glossary/']],
   },
   {
     path: '/resources/ahi-3-vs-4-percent-rule/',
@@ -76,8 +76,8 @@ export const GUIDES = [
 <h2>ODI</h2>
 <p>The oxygen desaturation index (ODI) counts drops in blood oxygen of a set size (commonly 3% or 4%) per hour, whether or not a breathing event is scored.</p>
 <h2>How the Aegis demo handles it</h2>
-<p>The <a href="/demo/">Aegis Sleep Scoring Tool demo</a> always reports AHI and ODI under both the 3% and 4% rules. You choose which one is shown as the headline AHI.</p>`,
-    related: [['What is sleep study scoring?', '/resources/what-is-sleep-study-scoring/'], ['Try the Sleep Scoring Tool demo', '/demo/'], ['Clinical validation', '/clinical-validation/']],
+<p>The <a href="/products/sleep-scoring/#evaluate">Aegis Sleep Scoring Tool demo</a> always reports AHI and ODI under both the 3% and 4% rules. You choose which one is shown as the headline AHI.</p>`,
+    related: [['What is sleep study scoring?', '/resources/what-is-sleep-study-scoring/'], ['Evaluate the Sleep Scoring Tool', '/products/sleep-scoring/#evaluate'], ['Clinical validation', '/products/sleep-scoring/#clinical-validation']],
   },
   {
     path: '/resources/agentic-vs-generative-ai/',
@@ -99,10 +99,10 @@ export const GUIDES = [
 <h2>Agentic AI</h2>
 <p>Agentic AI carries a task through several steps toward a goal. It decides which step comes next, gathers what it needs and follows leads. Examples include checking a sleep recording for quality problems and then scoring it, or gathering context on a security alert, investigating it and proposing a response.</p>
 <h2>How they work together</h2>
-<p>In Aegis products, agentic AI carries the work through its steps and generative AI writes it up. Both follow the same <a href="/how-it-works/">five-step agent loop</a>: watch, investigate, draft, approve, record.</p>
+<p>In Aegis products, agentic AI carries the work through its steps and generative AI writes it up. Both follow the same <a href="/#agent-loop">five-step agent loop</a>: watch, investigate, draft, approve, record.</p>
 <h2>Why a person approves every decision</h2>
 <p>An agent that can act, on a patient's record or on a network, has to be held to account. In Aegis products a qualified person reviews and approves every result: a sleep physician signs off a sleep report, and an analyst approves or rejects every security action. Every step by agents and people is kept in an audit trail.</p>`,
-    related: [['How Aegis agents work', '/how-it-works/'], ['What is an agentic SOC?', '/resources/what-is-an-agentic-soc/']],
+    related: [['The five-step agent loop', '/#agent-loop'], ['What is an agentic SOC?', '/resources/what-is-an-agentic-soc/']],
   },
   {
     path: '/resources/what-is-an-agentic-soc/',
@@ -133,8 +133,8 @@ export const GUIDES = [
 <h2>Guardrails</h2>
 <p>An agent that can act on a network has to be held to account. Three guardrails make that practical: no response action runs until an analyst approves it; every agent step, note, approval and decision is written to an audit log; and agents show the evidence behind each finding so analysts can check the work instead of trusting it.</p>
 <h2>AegisIQ Agentic SOC</h2>
-<p><a href="/soc/">AegisIQ Agentic SOC</a> is built around these guardrails. It is running in the Aegis lab, and security teams can request early access.</p>`,
-    related: [['AegisIQ Agentic SOC', '/soc/'], ['Agentic vs generative AI', '/resources/agentic-vs-generative-ai/']],
+<p><a href="/products/aegisiq/">AegisIQ Agentic SOC</a> is built around these guardrails. It is running in the Aegis lab, and security teams can request early access.</p>`,
+    related: [['AegisIQ Agentic SOC', '/products/aegisiq/'], ['Agentic vs generative AI', '/resources/agentic-vs-generative-ai/']],
   },
   {
     path: '/resources/edge-computing-and-mesh-networking/',
@@ -157,8 +157,8 @@ export const GUIDES = [
 <p>Mesh networking means sites and devices can connect to each other, not only to one central point, so data has more than one route.</p>
 <h2>Why use them together</h2>
 <p>Many AI tools depend on a constant connection to one central server. If that link is slow or lost, the work stops. With edge computing and mesh networking, if the link to the central cloud is lost, clinic sites can stay connected to each other and keep processing studies. The design goals are that work continues when a connection is slow or lost, that there is no single point of failure for the whole network, and that the system suits remote clinics, regional hospitals and areas with unreliable infrastructure.</p>
-<p>Read how Aegis applies this in its <a href="/architecture/">architecture</a>.</p>`,
-    related: [['Aegis architecture', '/architecture/'], ['Security & compliance', '/security-compliance/']],
+<p>Read how Aegis applies this in its <a href="/#edges">architecture</a>.</p>`,
+    related: [['Built for the edges', '/#edges'], ['Security & Regulatory Roadmap', '/security/']],
   },
 ];
 
@@ -182,18 +182,59 @@ const GLOSSARY = [
   ['PSG (polysomnography)', 'An overnight sleep study that records many physiological signals at once.'],
   ['RML', 'The Sleepware scoring file format that holds a technologist\'s scored events for a study.'],
   ['SOC (security operations centre)', 'A team and set of tools that monitor, investigate and respond to security alerts.'],
+  ['RBAC (role-based access control)', 'Permissions tied to a user\'s role. AegisIQ agents act only with the permissions of the analyst who invoked them.'],
+  ['HITL (human-in-the-loop)', 'A design where a qualified person must approve an AI system\'s output or action before it takes effect.'],
+  ['ISO 13485', 'The international standard for quality management systems for medical device makers.'],
+  ['ISO/IEC 42001', 'The international standard for an artificial intelligence management system (AIMS), covering governance of AI lifecycle risk.'],
+  ['SaMD (Software as a Medical Device)', 'Software intended for a medical purpose that is itself the medical device, regulated by bodies such as the FDA and Health Canada.'],
+  ['SOC 2', 'An independent audit report on a service organisation\'s controls for security, availability and confidentiality. Type II covers how controls operated over a period.'],
+  ['ZDR (zero data retention)', 'An arrangement in which an AI model provider does not store prompts or outputs, so customer data is never used for training.'],
   ['Sleep stages', 'Wake (W), N1, N2, N3 (slow-wave or deep sleep) and REM (R).'],
 ];
+
+const soon = (kicker, title, text) => ({ cat: kicker.split(' · ')[0], kicker, title, text, soon: true });
+
+const RESOURCES = [
+  soon('Blog · Clinical AI', 'Why Clinical Diagnostics Need Agentic Workflows—Not Chatbot Wrappers', 'How separating multi-step signal verification from generative report drafting eliminates silent failure modes in regulated healthcare.'),
+  soon('Blog · Clinical Ethics', 'The 3% vs. 4% Hypopnea Threshold: Clinical Impact and Diagnostic Responsibility', 'Why scoring rule definitions matter for patient access to care—and how transparent AI scoring preserves clinician judgment.'),
+  soon('Blog · Security Engineering', 'Designing Autonomous SOC Agents That Cannot Escalate Privileges', 'Practical architectural patterns for RBAC inheritance, prompt-injection defense, and verifiable kill switches in live SOC environments.'),
+  soon('Use Case · Sleep Medicine', 'Reducing Overnight PSG Scoring Bottlenecks in Multi-Site Sleep Clinics', 'Automating epoch-level AASM staging and draft report generation so registered technologists and physicians focus on complex borderline cases and final sign-off.'),
+  soon('Use Case · Enterprise SOC', 'Eliminating Overnight Alert Fatigue with Gated Agentic Triage', 'Deploying read-only investigation agents to correlate telemetry and draft containment plans before human analysts authorize response actions.'),
+  soon('Use Case · Edge Operations', 'Maintaining Diagnostic Continuity in Low-Connectivity & Remote Clinics', 'Applying edge computing and mesh networking principles to keep clinical workflows resilient when cloud bandwidth degrades.'),
+  ...[
+    ['What Is Sleep Study Scoring? A Technical Primer on Polysomnography (PSG)', '/resources/what-is-sleep-study-scoring/'],
+    ['AHI Explained: Understanding the AASM 3% vs. CMS 4% Hypopnea Scoring Rule', '/resources/ahi-3-vs-4-percent-rule/'],
+    ['Agentic AI vs. Generative AI: Operational Differences in Regulated Industries', '/resources/agentic-vs-generative-ai/'],
+    ['What Is an Agentic SOC? Architecture, HITL Gates, and Audit Trails Explained', '/resources/what-is-an-agentic-soc/'],
+    ['Edge Computing & Mesh Networking for Clinical and Security Resilience', '/resources/edge-computing-and-mesh-networking/'],
+  ].map(([title, href]) => ({ cat: 'Guide', kicker: 'Guide', title, href, text: GUIDES.find((g) => g.path === href).description, cta: 'Read the guide' })),
+  { cat: 'Docs', kicker: 'Docs · Sleep Demo Quickstart', title: 'Testing the Aegis Sleep Scoring Tool at sleep.aaegis-ai.com', text: 'EDF format and de-identification guide.', href: DEMO_URL, cta: 'Open Demo', ev: 'Initiate_SleepDemo' },
+  { cat: 'Docs', kicker: 'Docs · AegisIQ Lab Guide', title: 'Navigating the Live AegisIQ Lab', text: 'Simulated telemetry labels, rules and agent trace inspection.', href: LAB_URL, cta: 'Open Lab', ev: 'Initiate_AegisIQLab' },
+  { cat: 'Docs', kicker: 'Docs · Clinical Integration Overview', title: 'EDF Ingestion, Audit Traceability, and HL7/FHIR Exchange Specifications', text: 'Available to clinical partners and diligence teams on request.', href: `mailto:${ORG.technicalEmail}?subject=Clinical%20integration%20overview`, cta: 'Request the overview', ev: 'Lead_TechnicalInquiry' },
+  { cat: 'Docs', kicker: 'Docs · Technical Glossary & FAQ', title: 'Definitions for AASM, AHI, ODI, SaMD, ISO 13485, SOC 2, ZDR, HITL, RBAC, and ISO/IEC 42001', text: 'Plain-language definitions of the terms used across this site.', href: '/resources/glossary/', cta: 'Open the glossary' },
+  { cat: 'Docs', kicker: 'Docs · Machine-Readable Index', title: 'AI Assistant & Crawler Directory (/llms.txt)', text: 'A plain-text map of this site for language models and AI assistants.', href: '/llms.txt', cta: 'View llms.txt' },
+];
+
+const CATS = [['all', 'All'], ['blogs', 'Blogs', 'Blog'], ['use-cases', 'Use Cases', 'Use Case'], ['guides', 'Guides', 'Guide'], ['docs', 'Docs', 'Docs']];
+const slugOf = (cat) => CATS.find((c) => c[2] === cat)[0];
+
+const resourceCard = (r) => `
+  <article class="card resource-card" data-category="${slugOf(r.cat)}">
+    <p class="kicker">${r.kicker}${r.soon ? ' <span class="soon">Coming soon</span>' : ''}</p>
+    <h3>${r.href ? link(r.title, r.href, r.ev) : r.title}</h3>
+    <p>${r.text}</p>
+    ${r.cta ? `<p class="card-cta">${link(`${r.cta}${isExt(r.href) ? '' : ' <span aria-hidden="true">→</span>'}`, r.href, r.ev)}</p>` : ''}
+  </article>`;
 
 export default [
   {
     path: '/resources/',
     type: 'CollectionPage',
-    title: 'Resources | Guides to sleep scoring, agentic AI and SOCs',
+    title: 'Resources | Blogs, Use Cases, Guides & Docs — Ascend Aegis',
     crumb: 'Resources',
     description:
-      'Plain-language guides from Ascend Aegis on sleep study scoring, AHI and hypopnea rules, agentic vs generative AI, agentic SOCs and edge computing, plus a glossary and FAQ.',
-    updated: D,
+      'Technical documentation, clinical sleep scoring guides, agentic SOC use cases, and engineering insights from Ascend Aegis Corporation.',
+    updated: '2026-12-13',
     schema: [
       {
         '@type': 'ItemList',
@@ -202,46 +243,29 @@ export default [
       },
     ],
     body: () => `
-${hero({ eyebrow: 'Resources', title: 'Guides and reference', lead: 'Plain-language explainers on the problems Aegis works on, plus product documentation you can request from the team.' })}
-${section({
-  eyebrow: 'Guides',
-  title: 'Learn the basics',
-  body: cards(GUIDES.map((g) => ({ kicker: g.kicker, title: g.title, href: g.path, text: g.description, cta: 'Read the guide' }))),
-})}
-${section({
-  tone: 'muted',
-  eyebrow: 'Reference',
-  title: 'Quick reference',
-  body: cards([
-    { title: 'Glossary', href: '/resources/glossary/', text: 'Definitions of AHI, ODI, EDF, epochs, MDEL, agentic AI and more.', cta: 'Open the glossary' },
-    { title: 'FAQ', href: '/faq/', text: 'Common questions about Aegis, its products and regulatory status.', cta: 'Read the FAQ' },
-    { title: 'For AI assistants', href: '/llms.txt', text: 'A plain-text summary of this site for language models (llms.txt).', cta: 'View llms.txt' },
-  ]),
-})}
-${section({
-  eyebrow: 'On request',
-  title: 'Documentation from the team',
-  body: cards([
-    { title: 'Validation data', text: `Results and the study design behind them, for clinics, partners and investors. <a href="mailto:${ORG.technicalEmail}?subject=Request%20for%20validation%20data">Request validation data</a>.` },
-    { title: 'Security documentation', text: `For hospital IT, privacy and procurement teams. <a href="mailto:${ORG.technicalEmail}?subject=Security%20and%20compliance%20question">Request security documentation</a>.` },
-    { title: 'Integration details', text: `Data formats, HL7 and FHIR exchange, and clinic workflow fit. <a href="mailto:${ORG.technicalEmail}?subject=Integration%20question">Ask the technical team</a>.` },
-  ]),
-})}
-${demoCta()}`,
+${hero({ eyebrow: 'Resources', title: 'Research, guides, and technical documentation.', lead: 'Plain-language primers, operational use cases, and architecture references for sleep physicians, security leaders, and technical diligence teams.' })}
+<section class="section">
+  <div class="wrap" data-filter>
+    <div role="tablist" aria-label="Filter resources" class="tablist tablist-pills">
+      ${CATS.map(([slug, label], i) => `<button role="tab" id="rtab-${slug}" data-filter-cat="${slug}" aria-controls="resource-grid" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ''}>${label}</button>`).join('')}
+    </div>
+    <div class="cards cols-3" id="resource-grid" role="tabpanel" aria-labelledby="rtab-all" aria-live="polite">${RESOURCES.map(resourceCard).join('')}</div>
+  </div>
+</section>`,
   },
   {
     path: '/resources/glossary/',
     title: 'Glossary | Sleep scoring, AI and security terms | Ascend Aegis',
     crumb: 'Glossary',
     breadcrumbs: [['Resources', '/resources/']],
-    description: 'Definitions of terms used across Aegis: AASM, AHI, ODI, apnea, hypopnea, epoch, EDF, PSG, MDEL, FDA 510(k), agentic AI, SOC, edge computing and mesh networking.',
+    description: 'Definitions of terms used across Aegis: AASM, AHI, ODI, apnea, hypopnea, epoch, EDF, PSG, MDEL, FDA 510(k), agentic AI, SOC, edge computing, mesh networking, SaMD, ISO 13485, SOC 2, ZDR, HITL, RBAC and ISO/IEC 42001.',
     updated: D,
     schema: [
       {
         '@type': 'DefinedTermSet',
         '@id': `${SITE_URL}/resources/glossary/#terms`,
         name: 'Aegis glossary',
-        hasDefinedTerm: GLOSSARY.map(([t, d]) => ({
+        hasDefinedTerm: [...GLOSSARY].sort((x, y) => x[0].localeCompare(y[0])).map(([t, d]) => ({
           '@type': 'DefinedTerm',
           name: t,
           description: d.replace(/<[^>]+>/g, ''),
@@ -251,7 +275,7 @@ ${demoCta()}`,
     ],
     body: () => `
 ${hero({ eyebrow: 'Resources · Glossary', title: 'Glossary', lead: 'Terms used across the Aegis site, in plain language.' })}
-${section({ body: `<div class="wrap"><dl class="glossary">${GLOSSARY.map(([t, d]) => `<div><dt id="${t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '')}">${t}</dt><dd>${d}</dd></div>`).join('')}</dl></div>` })}
+${section({ body: `<div class="wrap"><dl class="glossary">${[...GLOSSARY].sort((x, y) => x[0].localeCompare(y[0])).map(([t, d]) => `<div><dt id="${t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '')}">${t}</dt><dd>${d}</dd></div>`).join('')}</dl></div>` })}
 ${contactCta()}`,
   },
   ...GUIDES.map((g) => articlePage(g, { kind: 'Article', parent: '/resources/', parentLabel: 'Resources', related: g.related })),

@@ -1,99 +1,126 @@
-import { hero, section, cards, steps, demoCta, contactCta, button } from '../layout.mjs';
-import { DEMO_URL, SITE_URL } from '../site.mjs';
-import { latestNews } from './news.mjs';
+import { hero, section, link, LOGOS } from '../layout.mjs';
+import { DEMO_URL, LAB_URL, AEGISIQ_URL, SITE_URL, ORG } from '../site.mjs';
+
+// The five-step agent loop shared by both products (blueprint 1.4).
+export const LOOP = [
+  ['Watch', 'Ingests raw overnight PSG streams (EDF) over encrypted clinic connections.', 'Ingests continuous endpoint, cloud, identity, and security telemetry across isolated pipelines.'],
+  ['Investigate', 'Filters signal noise, aligns channels into 30-second epochs, and scores sleep stages and respiratory events under AASM rules.', 'Correlates alerts and context under analyst RBAC permissions, eliminates false positives, and executes threat hunts.'],
+  ['Draft', 'Generates structured hypnograms, AHI/ODI indices, and clinician-ready draft reports.', 'Drafts executive incident summaries, custom detection rules, and step-by-step containment plans.'],
+  ['Approve', 'Sleep technologists and physicians review, edit, and sign off on every diagnostic report.', 'Analysts govern configurable HITL tiers, from Read-Only investigation to gated containment with kill switches.'],
+  ['Record', 'Logs every preprocessing step, model inference, and clinician edit back to the raw study.', 'Writes every prompt, tool call, query, and reasoning trace into an immutable, append-only audit log.'],
+];
+
+export const loopTable = () => `
+<div class="table-scroll" role="region" aria-label="Five-step agent loop" tabindex="0">
+<table class="loop-table">
+  <caption class="sr-only">The five-step agent loop in each product</caption>
+  <thead><tr><th scope="col">Step</th><th scope="col">Stage</th><th scope="col">Aegis Sleep Scoring Tool</th><th scope="col">AegisIQ (Agentic SOC)</th></tr></thead>
+  <tbody>${LOOP.map(([stage, sleep, soc], i) => `<tr><td class="mono">0${i + 1}</td><th scope="row">${stage}</th><td>${sleep}</td><td>${soc}</td></tr>`).join('')}</tbody>
+</table>
+</div>`;
 
 export default {
   path: '/',
-  title: 'Ascend Aegis | AI agents that keep watch',
+  title: 'Ascend Aegis | Agentic AI for Clinical Sleep Diagnostics & SOC Operations',
   description:
-    'Ascend Aegis is an agentic AI company in Toronto. Its agents do the long first pass on high-stakes work, and a person makes the decision. Products: the Aegis Sleep Scoring Tool for sleep studies and AegisIQ Agentic SOC, a security operations centre run by AI agents.',
-  updated: '2026-12-12',
+    'Ascend Aegis builds verifiable agentic AI for high-stakes overnight workflows: the Aegis Sleep Scoring Tool (in clinical validation with MedSleep Inc.) and AegisIQ Agentic SOC.',
+  ogTitle: 'AI agents that keep watch. Humans who make the call.',
+  ogDescription: 'One verifiable agentic architecture built for AASM sleep diagnostics and continuous security operations.',
+  updated: '2026-12-13',
   schema: [
     {
       '@type': 'ItemList',
       '@id': `${SITE_URL}/#products`,
-      name: 'Aegis products',
+      name: 'Ascend Aegis products',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, item: { '@id': `${SITE_URL}/sleep-tool/#product` }, url: `${SITE_URL}/sleep-tool/` },
-        { '@type': 'ListItem', position: 2, item: { '@id': `${SITE_URL}/soc/#product` }, url: `${SITE_URL}/soc/` },
+        { '@type': 'ListItem', position: 1, url: `${SITE_URL}/products/sleep-scoring/`, name: 'Aegis Sleep Scoring Tool' },
+        { '@type': 'ListItem', position: 2, url: `${SITE_URL}/products/aegisiq/`, name: 'AegisIQ Agentic SOC' },
       ],
     },
   ],
   body: () => `
 ${hero({
-  eyebrow: 'Ascend Aegis · Agentic AI · Toronto',
-  title: 'Purpose-built AI.<br>Powerful possibilities.',
-  lead: 'Our AI agents handle complex analysis, surface critical insights and support human experts across high-stakes environments, from healthcare diagnostics to cybersecurity operations.',
+  eyebrow: 'Ascend Aegis Corporation · Agentic AI for High-Stakes Operations',
+  title: 'AI agents that keep watch. Humans who make the call.',
+  lead: 'Ascend Aegis Corporation builds verifiable agentic AI for overnight clinical diagnostics and continuous cybersecurity operations. Both platforms monitor streams too large for human teams to inspect manually—investigating raw data, drafting structured outputs, and requiring qualified human approval before every final record.',
   actions: [
-    ['Try the Sleep Scoring Tool demo', '/demo/'],
-    ['See our products', '/sleep-tool/', 'ghost'],
+    ['Explore Products', '/products/'],
+    ['View Security Roadmap', '/security/', 'ghost'],
   ],
-  aside: `<dl class="facts">
-    <div><dt>Company</dt><dd>Ascend Aegis Corporation, Toronto</dd></div>
-    <div><dt>Focus</dt><dd>Agentic AI for high-stakes work</dd></div>
-    <div><dt>Product 01</dt><dd>Aegis Sleep Scoring Tool · in clinical validation</dd></div>
-    <div><dt>Product 02</dt><dd>AegisIQ Agentic SOC · running in our lab</dd></div>
-    <div><dt>Principle</dt><dd>A person approves every decision</dd></div>
-  </dl>`,
 })}
+
+<section class="proof" aria-label="Proof points">
+  <div class="wrap">
+    <dl class="proof-grid">
+      <div><dt>Clinical Validation</dt><dd>Active partner: MedSleep Inc.</dd></div>
+      <div><dt>Validation Benchmark</dt><dd>95.39% target accuracy across multi-site expansion</dd></div>
+      <div><dt>Agentic SOC Lab</dt><dd>Production detection rules &amp; AI agents live on simulated telemetry</dd></div>
+      <div><dt>Compliance Architecture</dt><dd>SaMD (FDA 510(k) / Health Canada) &amp; SOC 2 / ISO 42001 tracks</dd></div>
+    </dl>
+  </div>
+</section>
+
 ${section({
-  eyebrow: 'Products',
-  title: 'Two products, one way of working',
-  intro: 'Both products keep watch over something that runs all night and is too large for people to read in full. The agents do that reading. People make the decisions.',
-  body: cards(
-    [
-      {
-        kicker: 'Product 01 · Watches a night of sleep',
-        title: 'Aegis Sleep Scoring Tool',
-        href: '/sleep-tool/',
-        meta: 'In clinical validation',
-        tone: 'sleep',
-        text: 'Agents check an overnight sleep study for quality problems, score it in 30-second segments following AASM rules, and prepare a draft report. A sleep physician reviews it and signs off.',
-        list: ['Validation with Canadian sleep clinics', 'Health Canada MDEL in progress', 'Draft report, physician sign-off'],
-        cta: 'Explore the Sleep Scoring Tool',
-      },
-      {
-        kicker: 'Product 02 · Watches your network',
-        title: 'AegisIQ Agentic SOC',
-        href: '/soc/',
-        meta: 'Running in our lab',
-        tone: 'soc',
-        text: 'An agentic security operations centre. Agents triage alerts, investigate cases, run threat hunts and draft detections and response plans. An analyst approves every action before it happens.',
-        list: ['Investigation and response agents', 'Approval gate on every action', 'Full audit trail of agent work'],
-        cta: 'Explore AegisIQ Agentic SOC',
-      },
-    ],
-    2
-  ),
+  id: 'platform',
+  eyebrow: 'The Platform',
+  title: 'Two regulated verticals. One verifiable engine.',
+  intro: 'Both products watch over critical operations that run all night. The agents carry the multi-step analytical load; physicians and security analysts retain final authority.',
+  body: `<div class="cards cols-2">
+  <article class="card product-card card-sleep">
+    <div class="product-head">${LOGOS.aegis()}<p class="badge"><span class="dot" aria-hidden="true"></span>Clinical Validation · Partner: MedSleep Inc.</p></div>
+    <h3>Aegis Sleep Scoring Tool</h3>
+    <p>An AASM-compliant agentic sleep scoring platform that ingests overnight polysomnography (PSG) recordings, checks signal integrity, scores 30-second epochs, and drafts physician-ready reports.</p>
+    <p class="card-links">${link('How Sleep Scoring Works <span aria-hidden="true">→</span>', '/products/sleep-scoring/')}${link('Open Live Demo', DEMO_URL, 'Initiate_SleepDemo')}</p>
+  </article>
+  <article class="card product-card card-soc">
+    <div class="product-head">${LOGOS.aegisiq()}<p class="badge badge-soc"><span class="dot" aria-hidden="true"></span>Live in Aegis Labs · Simulated Events / Production Engine</p></div>
+    <h3>AegisIQ — Agentic SOC</h3>
+    <p>An autonomous Security Operations Centre where AI agents triage alerts, investigate context under strict RBAC boundaries, hunt threats, and draft containment plans behind human approval gates.</p>
+    <p class="card-links">${link('How AegisIQ Works <span aria-hidden="true">→</span>', '/products/aegisiq/')}${link('Visit aegisiq.ca', AEGISIQ_URL)}${link('Enter Live Lab', LAB_URL, 'Initiate_AegisIQLab')}</p>
+  </article>
+</div>`,
 })}
+
 ${section({
-  tone: 'muted',
-  eyebrow: 'The Aegis agent loop',
-  title: 'Agents do the first pass. People make the call.',
-  intro: 'Every Aegis product follows the same five steps: watch, investigate, draft, approve, record. No decision is made without a person approving it.',
-  body: `<ol class="loop">${['Watch', 'Investigate', 'Draft', 'Approve', 'Record']
-    .map((s, i) => `<li><span>${String(i + 1).padStart(2, '0')}</span>${s}</li>`)
-    .join('')}</ol><p><a class="more" href="/how-it-works/">See how the agent loop works <span aria-hidden="true">→</span></a></p>`,
+  id: 'agent-loop',
+  eyebrow: 'Shared Architecture',
+  title: 'Agentic execution. Generative drafting. Human sign-off.',
+  intro: 'Agentic AI performs the multi-step operational investigation; generative AI drafts the human-readable documentation. Neither acts without a verifiable audit trail.',
+  body: loopTable(),
 })}
+
 ${section({
-  eyebrow: 'Explore',
-  title: 'Find what you came for',
-  body: cards([
-    { title: 'Sleep Scoring Tool demo', href: '/demo/', text: 'Upload a public or de-identified PSG and see AASM v3 scoring, AHI and ODI, and agreement with technologist scoring.', cta: 'About the demo' },
-    { title: 'Clinical validation', href: '/clinical-validation/', text: 'How the Sleep Scoring Tool is tested against expert scoring, with weekly sessions led by a board-certified sleep physician.', cta: 'Read the method' },
-    { title: 'Security & compliance', href: '/security-compliance/', text: 'SOC-certified hosting, PIPEDA, PHIPA and HIPAA design, and the MDEL, FDA, SOC 2 and ISO 27001 roadmap.', cta: 'See the roadmap' },
-    { title: 'Edge and mesh architecture', href: '/architecture/', text: 'Why Aegis agents are designed to keep working when an internet connection is slow or lost.', cta: 'Read about the architecture' },
-    { title: 'Resources', href: '/resources/', text: 'Plain-language guides to sleep study scoring, AHI rules, agentic AI and agentic SOCs.', cta: 'Browse resources' },
-    { title: 'About the team', href: '/about/', text: 'Clinical medicine, medical AI research, data integrity and product delivery in regulated sectors.', cta: 'Meet Aegis' },
-  ]),
+  id: 'compliance',
+  eyebrow: 'Regulatory &amp; Enterprise Trust',
+  title: 'Compliance engineered as a moat, not an afterthought.',
+  intro: 'We build to clear hospital procurement, SaMD regulatory review, and enterprise Third-Party Risk Management (TPRM) from day one.',
+  body: `<div class="cards cols-2">
+  <article class="card card-sleep"><h3>Clinical &amp; SaMD Track</h3><p>ISO 13485:2016 QMS, IEC 62304 software lifecycle, peer-reviewed publication, and parallel FDA 510(k) and Health Canada Class II submissions.</p></article>
+  <article class="card card-soc"><h3>Enterprise SOC &amp; AI Assurance Track</h3><p>SOC 2 Type II, ISO/IEC 27001 &amp; 42001, Zero-Data-Retention (ZDR) isolation, prompt-injection hardening, and third-party AI red teaming.</p></article>
+</div>
+<p class="more"><a href="/security/">Read Full Dual-Track Roadmap <span aria-hidden="true">→</span></a></p>`,
 })}
+
 ${section({
-  tone: 'muted',
-  eyebrow: 'News',
-  title: 'Latest from Aegis',
-  body: latestNews(3) + `<p><a class="more" href="/news/">All news <span aria-hidden="true">→</span></a></p>`,
+  id: 'edges',
+  eyebrow: 'Technical Defensibility',
+  title: 'Built for noisy real-world environments.',
+  body: `<div class="cards cols-3">
+  <article class="card"><h3>Signal Quality Before Inference</h3><p>Clinical sensors drop and enterprise logs break. Our pipelines rejoin split streams, isolate artifacts, and flag low-confidence intervals before an agent drafts a finding.</p></article>
+  <article class="card"><h3>Edge &amp; Mesh Resilience</h3><p>Designed to keep operating across bandwidth-constrained, remote, and sovereign environments without fragile cloud-only assumptions.</p></article>
+  <article class="card"><h3>Proprietary Signal Transferability</h3><p>Our time-aware diagnostic foundation transfers beyond sleep medicine—establishing our regulatory expansion pathway into Cardiac Ultrasound (Echocardiography).</p></article>
+</div>`,
 })}
-${demoCta()}
-${contactCta()}
-`,
+
+<section class="band" aria-labelledby="band-title">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap band-inner">
+    <h2 id="band-title">Inspect the work directly.</h2>
+    <p>Test the interactive sleep demo, step inside the live AegisIQ lab, or request our pre-seed validation and regulatory dossier.</p>
+    <div class="actions">
+      <a class="btn btn-light" href="mailto:${ORG.email}?subject=Ascend%20Aegis%20Pre-Seed%20Inquiry" data-meta-event="Lead_InvestorInquiry">Request Pre-Seed Dossier</a>
+      <a class="btn btn-outline-light" href="/products/">Explore Live Product Demos</a>
+    </div>
+  </div>
+</section>`,
 };
