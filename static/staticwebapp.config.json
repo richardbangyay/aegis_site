@@ -223,7 +223,7 @@
     },
     {
       "route": "/sleep",
-      "redirect": "https://sleep.aaegis-ai.com/",
+      "redirect": "https://demo.aaegis-ai.com/",
       "statusCode": 302
     },
     {

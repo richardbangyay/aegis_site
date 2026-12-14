@@ -1,6 +1,6 @@
 // Site-wide settings. Change SITE_URL if the production domain changes.
 export const SITE_URL = (process.env.SITE_URL || 'https://www.aaegis-ai.com').replace(/\/$/, '');
-export const DEMO_URL = 'https://sleep.aaegis-ai.com/';
+export const DEMO_URL = 'https://demo.aaegis-ai.com/';
 export const GA_ID = process.env.GA_ID ?? 'G-RCNG3XFX6B';
 
 export const LAB_URL = 'https://lab.aegisiq.ca/login';
