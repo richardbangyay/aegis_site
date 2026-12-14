@@ -1,5 +1,5 @@
 import { hero, section } from '../layout.mjs';
-import { ORG } from '../site.mjs';
+import { ORG, CHAT_WIDGET_URL } from '../site.mjs';
 
 const U = '2026-12-13';
 
@@ -25,7 +25,10 @@ ${section({ body: `<p class="intro">For pre-seed investor, partnership, or press
     updated: U,
     body: () => `
 ${hero({ eyebrow: 'Legal', title: 'Privacy Policy', lead: 'Our full privacy policy is being finalized.' })}
-${section({ body: `<p class="intro">This site uses Google Analytics to measure visits. Questions about personal information can be sent to <a href="mailto:${ORG.email}">${ORG.email}</a>.</p>` })}`,
+${section({ body: `<p class="intro">This site uses Google Analytics to measure visits. Questions about personal information can be sent to <a href="mailto:${ORG.email}">${ORG.email}</a>.</p>${CHAT_WIDGET_URL ? `
+<h2>Aegis Assistant (AI chat)</h2>
+<p>The chat assistant on this site is powered by Anthropic's Claude. Your messages are sent to our chat service and to Anthropic to generate answers. The conversation is kept in your browser tab, not stored by us. We log which features of the chat are used, without the text of your messages.</p>
+<p>If you choose to contact the team through the chat, the form collects your name, email address and, optionally, your organization, role and message. We use these only to reply to your enquiry. A copy of the chat is shared with the team only if you tick the box to include it.</p>` : ''}` })}`,
   },
   {
     path: '/accessibility/',
