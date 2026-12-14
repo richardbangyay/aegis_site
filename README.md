@@ -32,7 +32,7 @@ npm run serve      # builds, then serves http://localhost:8080
 
 ## The Sleep Tool demo
 
-The demo stays on its own subdomain, `https://sleep.aaegis-ai.com`, and the site links to it from the header ("Try the demo"), the `/demo/` page, product pages and CTAs. It is linked rather than embedded because the demo sends `X-Frame-Options: DENY` and `frame-ancestors 'none'`, which block iframes, and keeping uploads on a separate origin keeps the upload service isolated from the marketing site.
+The demo stays on its own subdomain, `https://sleep.aaegis-ai.com`. The site links to it through the warm-up page at `https://demo.aaegis-ai.com` (which shows a "servers warming up" notice while the scale-to-zero app starts, then forwards) from the header ("Try the demo"), the `/demo/` page, product pages and CTAs. It is linked rather than embedded because the demo sends `X-Frame-Options: DENY` and `frame-ancestors 'none'`, which block iframes, and keeping uploads on a separate origin keeps the upload service isolated from the marketing site.
 
 ## Deploying to Azure
 
