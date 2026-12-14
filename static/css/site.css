@@ -406,3 +406,6 @@ main:has(> .band:last-child) + .site-footer { margin-top: 0; border-top: 1px sol
 .partner-logo:hover { opacity: .8; }
 .partner-logo:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .partner-logo-img { display: block; height: 36px; width: auto; }
+.partner-dd { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.partner-dd .partner-logo { margin-top: 0; }
+.partner-dd .partner-logo-img { height: 30px; }
