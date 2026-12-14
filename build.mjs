@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { render, hero, section, abs } from './src/layout.mjs';
-import { SITE_URL, ORG, DEMO_URL, NAV } from './src/site.mjs';
+import { SITE_URL, ORG, DEMO_URL, NAV, CHAT_ORIGIN } from './src/site.mjs';
 import { rss, NEWS } from './src/pages/news.mjs';
 import { GUIDES } from './src/pages/resources.mjs';
 
@@ -14,6 +14,19 @@ const out = join(root, 'dist');
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
 await cp(join(root, 'static'), out, { recursive: true });
+
+// Chat widget: allow its host in the Content Security Policy (script, API calls, logo) only when it is turned on.
+if (CHAT_ORIGIN) {
+  const swaFile = join(out, 'staticwebapp.config.json');
+  const swa = JSON.parse(await readFile(swaFile, 'utf8'));
+  const h = swa.globalHeaders;
+  h['content-security-policy'] = h['content-security-policy']
+    .split(';')
+    .map((d) => (/^\s*(script-src|connect-src|img-src)\s/.test(d) ? `${d.trimEnd()} ${CHAT_ORIGIN}` : d))
+    .join(';');
+  await writeFile(swaFile, JSON.stringify(swa, null, 2) + '\n');
+  console.log(`Chat widget on: ${CHAT_ORIGIN} added to the CSP`);
+}
 
 // Cache-busting: version CSS/JS URLs by content hash so browsers never mix new HTML with an old stylesheet.
 const hashOf = async (f) => createHash('sha256').update(await readFile(join(root, 'static', f))).digest('hex').slice(0, 10);

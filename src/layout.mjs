@@ -1,4 +1,4 @@
-import { SITE_URL, DEMO_URL, LAB_URL, AEGISIQ_URL, GA_ID, ORG, NAV, FOOTER } from './site.mjs';
+import { SITE_URL, DEMO_URL, LAB_URL, AEGISIQ_URL, GA_ID, ORG, NAV, FOOTER, CHAT_WIDGET_URL } from './site.mjs';
 
 export const esc = (s = '') =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -358,6 +358,7 @@ ${page.path === '/' ? '' : breadcrumbs(crumbs)}
 ${page.body}
 </main>
 ${footer()}
+${CHAT_WIDGET_URL ? `<script src="${esc(CHAT_WIDGET_URL)}" data-brand="aegis" defer></script>` : ''}
 ${contactDrawer()}
 <script src="/js/site.js?v=${process.env.ASSET_SITEJS_VER || '1'}" defer></script>
 </body>

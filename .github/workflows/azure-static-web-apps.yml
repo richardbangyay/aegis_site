@@ -30,6 +30,8 @@ jobs:
         run: node build.mjs
         env:
           SITE_URL: ${{ vars.SITE_URL || 'https://www.aaegis-ai.com' }}
+          # Aegis Assistant chat widget: set the repository variable CHAT_WIDGET_URL to turn it on.
+          CHAT_WIDGET_URL: ${{ vars.CHAT_WIDGET_URL || '' }}
 
       - name: Deploy
         # Skips cleanly until the deployment token secret has been added.
