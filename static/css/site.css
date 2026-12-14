@@ -400,3 +400,9 @@ main:has(> .band:last-child) + .site-footer { margin-top: 0; border-top: 1px sol
 @media print { .js-tabs .tabpanel.is-hidden { position: static; width: auto; height: auto; clip: auto; } .drawer { display: none; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 @media print { .site-header, .site-footer, .cta, .hero-bg { display: none; } .hero { background: #fff; color: #000; } }
+
+/* Clinical partner logo link (sleep-scoring page) */
+.partner-logo { display: inline-block; margin-top: 4px; border-radius: 6px; transition: opacity .15s; }
+.partner-logo:hover { opacity: .8; }
+.partner-logo:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.partner-logo-img { display: block; height: 36px; width: auto; }

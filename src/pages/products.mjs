@@ -1,4 +1,4 @@
-import { hero, section, link, button, steps, intendedUse, LOGOS } from '../layout.mjs';
+import { hero, section, link, button, steps, intendedUse, LOGOS, partnerLink } from '../layout.mjs';
 import { DEMO_URL, LAB_URL, AEGISIQ_URL, SITE_URL, ORG } from '../site.mjs';
 import { loopTable } from './home.mjs';
 
@@ -103,9 +103,9 @@ ${section({
 ${section({
   id: 'clinical-validation',
   title: 'Clinical validation with MedSleep Inc.',
-  intro: 'Human sleep scoring relies on inter-rater agreement between credentialed experts. Ascend Aegis is conducting multi-site clinical validation alongside MedSleep Inc. to verify diagnostic consistency across diverse patient demographics—solidifying our 95.39% accuracy benchmark ahead of peer-reviewed publication and formal regulatory submission.',
+  intro: `Human sleep scoring relies on inter-rater agreement between credentialed experts. Ascend Aegis is conducting multi-site clinical validation alongside ${partnerLink('MedSleep Inc.')} to verify diagnostic consistency across diverse patient demographics—solidifying our 95.39% accuracy benchmark ahead of peer-reviewed publication and formal regulatory submission.`,
   body: `<dl class="metric-row">
-  <div><dt>Clinical Partner</dt><dd>MedSleep Inc.</dd></div>
+  <div><dt>Clinical Partner</dt><dd>${partnerLink(LOGOS.medsleep(), 'partner-logo')}</dd></div>
   <div><dt>Scoring Standard</dt><dd>American Academy of Sleep Medicine (AASM)</dd></div>
   <div><dt>Target Regulatory Path</dt><dd>FDA 510(k) Class II SaMD &amp; Health Canada Class II</dd></div>
 </dl>`,
