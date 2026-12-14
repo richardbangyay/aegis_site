@@ -1,4 +1,4 @@
-import { hero, section, link, LOGOS } from '../layout.mjs';
+import { hero, section, link, LOGOS, partnerLink } from '../layout.mjs';
 import { DEMO_URL, LAB_URL, AEGISIQ_URL, SITE_URL, ORG } from '../site.mjs';
 
 // The five-step agent loop shared by both products (blueprint 1.4).
@@ -52,7 +52,7 @@ ${hero({
 <section class="proof" aria-label="Proof points">
   <div class="wrap">
     <dl class="proof-grid">
-      <div><dt>Clinical Validation</dt><dd>Active partner: MedSleep Inc.</dd></div>
+      <div><dt>Clinical Validation</dt><dd class="partner-dd"><span>Active partner:</span> ${partnerLink(LOGOS.medsleep('MedSleep Inc.', 30), 'partner-logo')}</dd></div>
       <div><dt>Validation Benchmark</dt><dd>95.39% target accuracy across multi-site expansion</dd></div>
       <div><dt>Agentic SOC Lab</dt><dd>Production detection rules &amp; AI agents live on simulated telemetry</dd></div>
       <div><dt>Compliance Architecture</dt><dd>SaMD (FDA 510(k) / Health Canada) &amp; SOC 2 / ISO 42001 tracks</dd></div>
