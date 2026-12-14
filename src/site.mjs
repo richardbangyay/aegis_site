@@ -3,10 +3,11 @@ export const SITE_URL = (process.env.SITE_URL || 'https://www.aaegis-ai.com').re
 export const DEMO_URL = 'https://demo.aaegis-ai.com/';
 export const GA_ID = process.env.GA_ID ?? 'G-RCNG3XFX6B';
 
-// Aegis Assistant chat widget (repo richardbangyay/aegis-chatbot). Off unless the build sets
-// CHAT_WIDGET_URL, e.g. https://chat.aaegis-ai.com/widget.js (GitHub repository variable).
-// When set, every page loads the widget and the build adds its host to the Content Security Policy.
-export const CHAT_WIDGET_URL = (process.env.CHAT_WIDGET_URL || '').trim();
+// Aegis Assistant chat widget (repo richardbangyay/aegis-chatbot, Vercel, chat.aaegis-ai.com).
+// On by default: every page loads the widget and the build adds its host to the Content Security Policy.
+// To turn it off, set the GitHub repository variable CHAT_WIDGET_URL to "off" (or another URL to move it).
+const CHAT_ENV = (process.env.CHAT_WIDGET_URL || '').trim();
+export const CHAT_WIDGET_URL = CHAT_ENV === 'off' ? '' : CHAT_ENV || 'https://chat.aaegis-ai.com/widget.js';
 export const CHAT_ORIGIN = CHAT_WIDGET_URL ? new URL(CHAT_WIDGET_URL).origin : '';
 
 export const LAB_URL = 'https://lab.aegisiq.ca/login';
