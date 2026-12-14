@@ -43,9 +43,9 @@ export function button([label, href, kind = 'primary', ev]) {
 export const LOGOS = {
   aegis: (alt = 'Aegis Sleep Scoring Tool emblem', h = 44) =>
     `<img src="/assets/brand/aegis-logo.svg" alt="${alt}" height="${h}" width="${h}" class="logo-img">`,
-  // Placeholder until the official AegisIQ Logo.svg is supplied.
+  // Official AegisIQ stacked logo (static/assets/brand/aegisiq-logo.svg), cropped to its artwork, 452x322.
   aegisiq: (alt = 'AegisIQ Agentic SOC logo', h = 44) =>
-    `<span class="aegisiq-mark" role="img" aria-label="${alt}" style="--h:${h}px"><span>Aegis</span><strong>IQ</strong></span>`,
+    `<img src="/assets/brand/aegisiq-logo.svg" alt="${alt}" height="${h}" width="${Math.round(h * 452 / 322)}" class="logo-img logo-img-wide">`,
 };
 
 export function section({ id, eyebrow, title, intro, body = '', tone = '' }) {

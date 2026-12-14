@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="80 40 452 322" role="img" aria-label="AegisIQ">
+<title>AegisIQ</title>
+  <defs>
+    <linearGradient id="aegis-stem-grad" gradientUnits="userSpaceOnUse" x1="300" y1="95" x2="300" y2="238">
+      <stop offset="0%" stop-color="#356FB4" />
+      <stop offset="65%" stop-color="#1E4378" />
+      <stop offset="100%" stop-color="#15294B" />
+    </linearGradient>
+  </defs>
+  <g id="aegis-emblem">
+    <path d="M 285 52 L 226 78 L 226 144 C 226 188 261 220 300 242 C 339 220 374 188 374 144 L 374 78 L 315 52" fill="none" stroke="#15294B" stroke-width="12" stroke-linejoin="miter" stroke-linecap="butt" />
+    <line x1="300" y1="95" x2="300" y2="238" stroke="url(#aegis-stem-grad)" stroke-width="9" />
+    <path d="M 272 126 L 272 178 L 300 205 L 328 178 L 328 126" fill="none" stroke="url(#aegis-stem-grad)" stroke-width="8.5" stroke-linejoin="miter" stroke-linecap="butt" />
+    <circle cx="300" cy="95" r="14" fill="#D28328" />
+    <circle cx="272" cy="126" r="9.5" fill="#15294B" />
+    <circle cx="328" cy="126" r="9.5" fill="#15294B" />
+  </g>
+  <g id="aegis-wordmark" transform="translate(7, 0)">
+    <path d="M 111 288 L 117 288 L 141 352 L 134 352 L 114 298.5 L 94 352 L 87 352 Z" fill="#15294B" />
+    <path d="M 204 291.1 L 169.1 291.1 L 169.1 348.9 L 204 348.9 M 169.1 320 L 201 320" fill="none" stroke="#15294B" stroke-width="6.2" stroke-linecap="butt" stroke-linejoin="miter" />
+    <path d="M 278.9 308.2 A 24 28.9 0 1 0 281 320 L 258 320 M 281 316.9 L 281 352" fill="none" stroke="#15294B" stroke-width="6.2" stroke-linecap="butt" stroke-linejoin="miter" />
+    <line x1="315" y1="288" x2="315" y2="352" stroke="#15294B" stroke-width="6.2" />
+    <path d="M 386 305 C 385 295 378 291.1 367.5 291.1 C 356 291.1 350 296.5 350 304.5 C 350 313.5 357 316.5 369 319.5 C 381 322.5 388 326.5 388 335.5 C 388 344 380 348.9 368 348.9 C 356 348.9 348.5 343 348 333" fill="none" stroke="#15294B" stroke-width="6.2" stroke-linecap="butt" />
+    <rect x="416" y="288" width="13" height="64" fill="#D28328" />
+    <ellipse cx="469" cy="320" rx="23.25" ry="26.25" fill="none" stroke="#D28328" stroke-width="11.5" />
+    <path d="M 467 330 L 479 330 L 502 358 L 490 358 Z" fill="#D28328" />
+  </g>
+</svg>
