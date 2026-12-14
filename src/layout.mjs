@@ -46,7 +46,15 @@ export const LOGOS = {
   // Official AegisIQ stacked logo (static/assets/brand/aegisiq-logo.svg), cropped to its artwork, 452x322.
   aegisiq: (alt = 'AegisIQ Agentic SOC logo', h = 44) =>
     `<img src="/assets/brand/aegisiq-logo.svg" alt="${alt}" height="${h}" width="${Math.round(h * 452 / 322)}" class="logo-img logo-img-wide">`,
+  // MedSleep wordmark, vectorized from medsleep.com's 300px PNG (static/assets/brand/medsleep-logo.svg), 400x111.
+  medsleep: (alt = 'MedSleep Inc.', h = 36) =>
+    `<img src="/assets/brand/medsleep-logo.svg" alt="${alt}" height="${h}" width="${Math.round(h * 400 / 111)}" class="partner-logo-img">`,
 };
+
+// Clinical partner (ORG.partner) as an external link that opens in a new tab.
+export function partnerLink(inner, cls = '') {
+  return `<a${cls ? ` class="${cls}"` : ''} href="https://medsleep.com" target="_blank" rel="noopener">${inner}</a>`;
+}
 
 export function section({ id, eyebrow, title, intro, body = '', tone = '' }) {
   return `
