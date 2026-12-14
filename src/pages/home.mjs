@@ -42,7 +42,7 @@ export default {
 ${hero({
   eyebrow: 'Ascend Aegis Corporation · Agentic AI for High-Stakes Operations',
   title: 'AI agents that keep watch. Humans who make the call.',
-  lead: 'Ascend Aegis Corporation builds verifiable agentic AI for overnight clinical diagnostics and continuous cybersecurity operations. Both platforms monitor streams too large for human teams to inspect manually—investigating raw data, drafting structured outputs, and requiring qualified human approval before every final record.',
+  lead: 'Ascend Aegis Corporation builds verifiable agentic AI for overnight clinical diagnostics and continuous cybersecurity operations. Both platforms monitor data streams too large for human teams to inspect manually. They investigate raw data, draft structured outputs, and require qualified human approval before finalizing any record.',
   actions: [
     ['Explore Products', '/products/'],
     ['View Security Roadmap', '/security/', 'ghost'],
